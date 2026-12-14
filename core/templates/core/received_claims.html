@@ -1,0 +1,534 @@
+
+{% extends "core/base.html" %}
+
+{% block title %}Received Claims - FindBack{% endblock %}
+
+{% block content %}
+
+<style>
+
+/* MAIN PAGE */
+.received-page {
+    max-width: 1100px;
+    margin: 25px auto;
+    padding: 0 15px;
+}
+
+/* HEADER */
+.received-header {
+    background: linear-gradient(135deg, #ffffff, #eff6ff);
+    padding: 30px;
+    border: 1px solid #dbeafe;
+    border-radius: 16px;
+    margin-bottom: 25px;
+}
+
+.received-header h1 {
+    color: #172b4d;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.received-header p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* CLAIM CARD */
+.claim-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 15px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(23,43,77,0.05);
+    transition: 0.2s ease;
+}
+
+.claim-card:hover {
+    box-shadow: 0 7px 22px rgba(23,43,77,0.09);
+    transform: translateY(-2px);
+}
+
+/* TOP */
+.claim-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.claim-top h2 {
+    color: #172b4d;
+    font-size: 20px;
+    margin: 0;
+}
+
+/* STATUS */
+.claim-status {
+    display: inline-block;
+    padding: 7px 13px;
+    background: #fef3c7;
+    color: #92400e;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.claim-status.approved {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.claim-status.rejected {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* DETAILS */
+.claim-details {
+    background: #f8fafc;
+    padding: 20px;
+    border-radius: 11px;
+    border: 1px solid #e2e8f0;
+}
+
+.claim-details h3 {
+    color: #172b4d;
+    font-size: 18px;
+    margin-bottom: 17px;
+    overflow-wrap: anywhere;
+}
+
+.claim-details p {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 11px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.claim-details strong {
+    color: #334155;
+}
+
+/* IMAGE */
+.claim-image {
+    display: block;
+    width: 100%;
+    max-width: 240px;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    margin-top: 15px;
+}
+
+/* ACTIONS */
+.claim-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+/* Reset base.html global form styles */
+.claim-actions form {
+    display: inline-flex;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.claim-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: none;
+    padding: 12px 19px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.approve-btn {
+    background: #15803d;
+    color: white;
+}
+
+.reject-btn {
+    background: #dc2626;
+    color: white;
+}
+
+.approve-btn:hover {
+    background: #166534;
+    transform: translateY(-2px);
+}
+
+.reject-btn:hover {
+    background: #b91c1c;
+    transform: translateY(-2px);
+}
+
+/* STATUS MESSAGE */
+.status-message {
+    margin-top: 18px;
+    padding: 13px 15px;
+    border-radius: 9px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.status-message i {
+    margin-right: 7px;
+}
+
+.status-message.approved-message {
+    background: #f0fdf4;
+    color: #166534;
+}
+
+.status-message.rejected-message {
+    background: #fef2f2;
+    color: #991b1b;
+}
+
+/* EMPTY STATE */
+.empty-claims {
+    text-align: center;
+    background: #ffffff;
+    border: 1px dashed #cbd5e1;
+    border-radius: 16px;
+    padding: 55px 20px;
+}
+
+.empty-claims i {
+    display: block;
+    font-size: 42px;
+    color: #64748b;
+    margin-bottom: 18px;
+}
+
+.empty-claims h2 {
+    color: #172b4d;
+    margin-bottom: 10px;
+    font-size: 22px;
+}
+
+.empty-claims p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* RESPONSIVE */
+@media(max-width: 600px) {
+
+    .received-page {
+        padding: 0 5px;
+        margin: 20px auto;
+    }
+
+    .received-header {
+        padding: 23px 18px;
+    }
+
+    .received-header h1 {
+        font-size: 25px;
+    }
+
+    .claim-card {
+        padding: 17px;
+    }
+
+    .claim-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .claim-details {
+        padding: 15px;
+    }
+
+    .claim-image {
+        max-width: 100%;
+        height: 190px;
+    }
+
+    .claim-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .claim-actions form {
+        display: flex;
+        width: 100%;
+    }
+
+    .claim-actions button {
+        width: 100%;
+    }
+
+}
+
+</style>
+
+
+<div class="received-page">
+
+    <!-- HEADER -->
+
+    <section class="received-header">
+
+        <h1>
+            <i class="fa-solid fa-clipboard-check"></i>
+            Received Claims
+        </h1>
+
+        <p>
+            Review ownership requests submitted by students
+            for items you have reported as found.
+            Approve or reject requests after reviewing the details.
+        </p>
+
+    </section>
+
+
+    <!-- CLAIM LIST -->
+
+    {% if claims %}
+
+        {% for claim in claims %}
+
+            <section class="claim-card">
+
+                <!-- CLAIM HEADER -->
+
+                <div class="claim-top">
+
+                    <h2>
+                        Claim #{{ claim.id }}
+                    </h2>
+
+                    <span class="claim-status {{ claim.status }}">
+                        {{ claim.get_status_display }}
+                    </span>
+
+                </div>
+
+
+                <!-- ITEM AND CLAIM DETAILS -->
+
+                <div class="claim-details">
+
+                    <h3>
+                        <i class="fa-solid fa-box"></i>
+                        {{ claim.found_item.item_name }}
+                    </h3>
+
+
+                    <p>
+                        <strong>
+                            <i class="fa-solid fa-user"></i>
+                            Claimant:
+                        </strong>
+
+                        {{ claim.claimant.username }}
+                    </p>
+
+
+                    <p>
+                        <strong>
+                            <i class="fa-solid fa-tag"></i>
+                            Item Category:
+                        </strong>
+
+                        {{ claim.found_item.category|default:"Not specified" }}
+                    </p>
+
+
+                    <p>
+                        <strong>
+                            <i class="fa-solid fa-palette"></i>
+                            Item Colour:
+                        </strong>
+
+                        {{ claim.found_item.colour|default:"Not specified" }}
+                    </p>
+
+
+                    <p>
+                        <strong>
+                            <i class="fa-solid fa-location-dot"></i>
+                            Found Location:
+                        </strong>
+
+                        {{ claim.found_item.location|default:"Not specified" }}
+                    </p>
+
+
+                    <p>
+                        <strong>
+                            <i class="fa-solid fa-message"></i>
+                            Claim Message:
+                        </strong>
+
+                        {{ claim.message|default:"No message provided."|linebreaksbr }}
+                    </p>
+
+
+                    <p>
+                        <strong>
+                            <i class="fa-solid fa-calendar"></i>
+                            Submitted:
+                        </strong>
+
+                        {{ claim.created_at|date:"d M Y, h:i A" }}
+                    </p>
+
+
+                    <!-- ITEM IMAGE -->
+
+                    {% if claim.found_item.image %}
+
+                        <img
+                            src="{{ claim.found_item.image.url }}"
+                            alt="{{ claim.found_item.item_name }}"
+                            class="claim-image"
+                        >
+
+                    {% endif %}
+
+                </div>
+
+
+                <!-- PENDING CLAIM ACTIONS -->
+
+                {% if claim.status == "pending" and claim.found_item.status == "available" %}
+
+                    <div class="claim-actions">
+
+                        <!-- APPROVE -->
+
+                        <form
+                            method="POST"
+                            action="{% url 'approve_claim' claim.id %}"
+                        >
+
+                            {% csrf_token %}
+
+                            <button
+                                type="submit"
+                                class="approve-btn"
+                                onclick="return confirm('Are you sure you want to approve this claim?')"
+                            >
+
+                                <i class="fa-solid fa-check"></i>
+                                Approve Claim
+
+                            </button>
+
+                        </form>
+
+
+                        <!-- REJECT -->
+
+                        <form
+                            method="POST"
+                            action="{% url 'reject_claim' claim.id %}"
+                        >
+
+                            {% csrf_token %}
+
+                            <button
+                                type="submit"
+                                class="reject-btn"
+                                onclick="return confirm('Are you sure you want to reject this claim?')"
+                            >
+
+                                <i class="fa-solid fa-xmark"></i>
+                                Reject Claim
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+
+                {% elif claim.status == "approved" %}
+
+                    <div class="status-message approved-message">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                        This claim has been approved. The item is marked as claimed.
+
+                    </div>
+
+
+                {% elif claim.status == "rejected" %}
+
+                    <div class="status-message rejected-message">
+
+                        <i class="fa-solid fa-circle-xmark"></i>
+
+                        This claim has been rejected.
+
+                    </div>
+
+
+                {% elif claim.found_item.status != "available" %}
+
+                    <div class="status-message">
+
+                        <i class="fa-solid fa-circle-info"></i>
+
+                        This item is no longer available for new claims.
+
+                    </div>
+
+                {% endif %}
+
+            </section>
+
+        {% endfor %}
+
+
+    {% else %}
+
+        <!-- EMPTY STATE -->
+
+        <section class="empty-claims">
+
+            <i class="fa-solid fa-inbox"></i>
+
+            <h2>No Claims Received Yet</h2>
+
+            <p>
+                When someone submits a claim for your found item,
+                the request will appear here.
+            </p>
+
+        </section>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

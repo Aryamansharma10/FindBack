@@ -1,0 +1,204 @@
+
+{% extends "core/base.html" %}
+
+{% block title %}Report a Found Item - FindBack{% endblock %}
+
+{% block extra_css %}
+<style>
+
+/* FOUND ITEM PAGE */
+.found-report-page {
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 35px;
+    background: #ffffff;
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(23,43,77,0.06);
+}
+
+/* HEADING */
+.found-report-page h1 {
+    color: #172B4D;
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.found-report-page > p {
+    color: #64748B;
+    font-size: 15px;
+    margin-bottom: 25px;
+}
+
+/* FORM */
+.found-report-page .item-form {
+    width: 100%;
+}
+
+.found-report-page .form-group {
+    margin-bottom: 20px;
+}
+
+.found-report-page .form-group label {
+    display: block;
+    color: #172B4D;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.found-report-page .form-group input,
+.found-report-page .form-group select,
+.found-report-page .form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    font-size: 15px;
+    color: #334155;
+    background: #fff;
+    box-sizing: border-box;
+}
+
+.found-report-page .form-group input:focus,
+.found-report-page .form-group select:focus,
+.found-report-page .form-group textarea:focus {
+    outline: none;
+    border-color: #192E52;
+    box-shadow: 0 0 0 3px rgba(25,46,82,0.10);
+}
+
+/* HELP TEXT */
+.found-report-page small {
+    display: block;
+    color: #64748B;
+    margin-top: 6px;
+}
+
+/* ERRORS */
+.found-report-page .error,
+.found-report-page .errorlist {
+    color: #DC2626;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+/* SUBMIT BUTTON */
+.found-report-page .item-form button.found-submit-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 224px !important;
+    max-width: 100%;
+    height: 59px !important;
+    padding: 12px 20px !important;
+    margin-top: 15px !important;
+
+    background-color: #192E52 !important;
+    color: #FFFFFF !important;
+
+    border: none !important;
+    border-radius: 10px !important;
+
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    font-family: inherit;
+    cursor: pointer;
+    text-decoration: none !important;
+
+    transition: background-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.found-report-page .item-form button.found-submit-btn:hover {
+    background-color: #142542 !important;
+    transform: translateY(-2px);
+}
+
+/* BACK LINK */
+.found-report-page .back-home {
+    display: inline-block;
+    margin-top: 22px;
+    color: #192E52;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.found-report-page .back-home:hover {
+    text-decoration: underline;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .found-report-page {
+        margin: 20px 12px;
+        padding: 22px 17px;
+    }
+
+    .found-report-page h1 {
+        font-size: 25px;
+    }
+
+    .found-report-page .item-form button.found-submit-btn {
+        width: 100% !important;
+    }
+}
+
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<section class="hero found-report-page">
+
+    <h1>Report a Found Item</h1>
+
+    <p>
+        Enter the details of the item you found.
+    </p>
+
+    <form method="POST"
+          enctype="multipart/form-data"
+          class="item-form">
+
+        {% csrf_token %}
+
+        {{ form.non_field_errors }}
+
+        {% for field in form %}
+
+            <div class="form-group">
+
+                <label for="{{ field.id_for_label }}">
+                    {{ field.label }}
+                </label>
+
+                {{ field }}
+
+                {% if field.help_text %}
+                    <small>{{ field.help_text }}</small>
+                {% endif %}
+
+                {% for error in field.errors %}
+                    <p class="error">{{ error }}</p>
+                {% endfor %}
+
+            </div>
+
+        {% endfor %}
+
+        <button type="submit" class="found-submit-btn">
+            Submit Found Item
+        </button>
+
+    </form>
+
+    <a href="{% url 'home' %}" class="back-home">
+        <i class="fa-solid fa-arrow-left"></i>
+        Back to Home
+    </a>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,621 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Create Account - FindBack AI{% endblock %}
+
+{% block extra_css %}
+<style>
+
+/* =====================================
+   FINDBACK AI - PREMIUM REGISTER PAGE
+===================================== */
+
+.fb-register,
+.fb-register * {
+    box-sizing: border-box;
+}
+
+.fb-register {
+    width: 100%;
+    min-height: 78vh;
+    padding: 45px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Inter', sans-serif;
+}
+
+.fb-register-wrapper {
+    width: 100%;
+    max-width: 1050px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #fff;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 25px 75px rgba(35,45,100,0.18);
+    border: 1px solid rgba(255,255,255,0.8);
+}
+
+/* LEFT PANEL */
+
+.fb-register-left {
+    position: relative;
+    padding: 55px 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: white;
+    overflow: hidden;
+    background: linear-gradient(145deg,#243BCE,#6554E8,#9149D8);
+}
+
+.fb-register-left::before {
+    content: "";
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.09);
+    top: -120px;
+    right: -110px;
+}
+
+.fb-register-left::after {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.07);
+    bottom: -100px;
+    left: -100px;
+}
+
+.fb-register-brand,
+.fb-register-content,
+.fb-register-footer {
+    position: relative;
+    z-index: 2;
+}
+
+.fb-register-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 21px;
+    font-weight: 850;
+    color: #fff;
+}
+
+.fb-register-brand-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.19);
+    border: 1px solid rgba(255,255,255,0.3);
+    font-size: 22px;
+}
+
+.fb-register-content {
+    margin-top: 45px;
+    margin-bottom: 35px;
+}
+
+.fb-register-label {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 30px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.23);
+    color: white;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.fb-register-content h2 {
+    color: #fff !important;
+    font-size: clamp(29px,3.5vw,43px);
+    line-height: 1.2;
+    font-weight: 850;
+    margin: 22px 0 17px;
+}
+
+.fb-register-content p {
+    color: rgba(255,255,255,0.85) !important;
+    font-size: 14px;
+    line-height: 1.9;
+    max-width: 370px;
+}
+
+.fb-register-illustration {
+    margin-top: 30px;
+    min-height: 125px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 17px;
+}
+
+.fb-register-illustration .big-icon {
+    width: 105px;
+    height: 105px;
+    border-radius: 28px;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.23);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 52px;
+    color: white;
+    transform: rotate(-5deg);
+}
+
+.fb-register-illustration .small-icons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    font-size: 23px;
+    color: rgba(255,255,255,0.85);
+}
+
+.fb-register-footer {
+    color: rgba(255,255,255,0.75);
+    font-size: 11px;
+}
+
+/* RIGHT PANEL */
+
+.fb-register-right {
+    padding: 43px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #fff;
+}
+
+.fb-register-heading {
+    margin-bottom: 25px;
+}
+
+.fb-register-heading .welcome {
+    color: #6955E8;
+    font-size: 12px;
+    font-weight: 850;
+    letter-spacing: 1.7px;
+}
+
+.fb-register-heading h1 {
+    color: #172554 !important;
+    font-size: 32px;
+    font-weight: 850;
+    margin: 12px 0 9px;
+}
+
+.fb-register-heading p {
+    color: #8490A5 !important;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* DJANGO FORM */
+
+.fb-register-form p {
+    margin: 0 0 16px;
+}
+
+.fb-register-form label {
+    display: block;
+    color: #34415B;
+    font-size: 13px;
+    font-weight: 750;
+    margin-bottom: 8px;
+}
+
+.fb-register-form input,
+.fb-register-form select,
+.fb-register-form textarea {
+    display: block;
+    width: 100% !important;
+    min-height: 49px;
+    padding: 12px 14px !important;
+    border: 1.5px solid #E4E8F1 !important;
+    border-radius: 12px !important;
+    background: #F8FAFF !important;
+    color: #1E293B !important;
+    font-size: 13px !important;
+    outline: none !important;
+    box-shadow: none !important;
+    transition: 0.25s ease;
+}
+
+.fb-register-form input:focus,
+.fb-register-form select:focus,
+.fb-register-form textarea:focus {
+    border-color: #7665ED !important;
+    background: white !important;
+    box-shadow: 0 0 0 4px rgba(118,101,237,0.10) !important;
+}
+
+.fb-register-form input::placeholder {
+    color: #A5AEC0 !important;
+}
+
+/* PASSWORD HELP TEXT - DARK GREY */
+
+.fb-register-form .helptext,
+.fb-register-form .helptext li,
+.fb-register-form p.helptext {
+    display: block;
+    color: #374151 !important;
+    font-size: 12px !important;
+    font-weight: 550 !important;
+    line-height: 1.8 !important;
+    margin-top: 8px;
+}
+
+.fb-register-form ul:not(.errorlist) {
+    background: #F1F3F9;
+    border: 1px solid #E0E5EF;
+    border-radius: 11px;
+    padding: 12px 15px 12px 32px;
+    margin: 9px 0 0;
+}
+
+.fb-register-form ul:not(.errorlist) li {
+    color: #374151 !important;
+    font-size: 12px !important;
+    font-weight: 550 !important;
+    line-height: 1.8;
+    margin-bottom: 2px;
+}
+
+/* ERROR MESSAGES */
+
+.fb-register-form .errorlist,
+.fb-register-errors {
+    list-style: none;
+    padding: 10px 13px;
+    margin: 8px 0;
+    background: #FFF1F2;
+    border-left: 3px solid #E11D48;
+    border-radius: 9px;
+}
+
+.fb-register-form .errorlist li,
+.fb-register-errors li {
+    color: #BE123C !important;
+    font-size: 11px;
+    font-weight: 650;
+    line-height: 1.7;
+}
+
+.fb-register-alert {
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    border-radius: 10px;
+    background: #FFF1F2;
+    border: 1px solid #FECDD3;
+    color: #BE123C;
+    font-size: 12px;
+}
+
+/* REGISTER BUTTON */
+
+.fb-register-submit {
+    width: 100% !important;
+    min-height: 53px;
+    margin-top: 8px;
+    border: none !important;
+    border-radius: 12px !important;
+    background: linear-gradient(110deg,#536DFE,#8957F5) !important;
+    color: white !important;
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    cursor: pointer;
+    box-shadow: 0 9px 22px rgba(83,109,254,0.25);
+    transition: 0.25s ease;
+}
+
+.fb-register-submit:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 13px 27px rgba(83,109,254,0.34);
+    filter: brightness(1.05);
+}
+
+/* LOGIN LINK */
+
+.fb-register-login {
+    text-align: center;
+    margin-top: 23px;
+    color: #7B879B;
+    font-size: 13px;
+}
+
+.fb-register-login a {
+    color: #6655E8 !important;
+    text-decoration: none !important;
+    font-weight: 850;
+}
+
+.fb-register-login a:hover {
+    text-decoration: underline !important;
+}
+
+/* HOME LINK */
+
+.fb-register-home {
+    display: block;
+    width: fit-content;
+    margin: 19px auto 0;
+    color: #7D879B !important;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none !important;
+}
+
+.fb-register-home:hover {
+    color: #6655E8 !important;
+}
+
+/* SECURITY */
+
+.fb-register-security {
+    text-align: center;
+    margin-top: 24px;
+    color: #64748B;
+    font-size: 11px;
+}
+
+.fb-register-security i {
+    color: #16A34A;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:800px) {
+
+    .fb-register {
+        padding: 25px 12px;
+    }
+
+    .fb-register-wrapper {
+        max-width: 520px;
+        grid-template-columns: 1fr;
+    }
+
+    .fb-register-left {
+        padding: 30px 28px;
+        min-height: 260px;
+    }
+
+    .fb-register-content {
+        margin: 28px 0 0;
+    }
+
+    .fb-register-content h2 {
+        font-size: 30px;
+        margin: 14px 0 10px;
+    }
+
+    .fb-register-content p {
+        font-size: 12px;
+    }
+
+    .fb-register-illustration {
+        display: none;
+    }
+
+    .fb-register-footer {
+        margin-top: 22px;
+    }
+
+    .fb-register-right {
+        padding: 35px 28px;
+    }
+}
+
+@media(max-width:420px) {
+
+    .fb-register-right {
+        padding: 30px 20px;
+    }
+
+    .fb-register-left {
+        padding: 27px 22px;
+    }
+
+    .fb-register-heading h1 {
+        font-size: 27px;
+    }
+
+    .fb-register-content h2 {
+        font-size: 27px;
+    }
+}
+
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="fb-register">
+
+    <div class="fb-register-wrapper">
+
+        <!-- LEFT BRANDING PANEL -->
+
+        <section class="fb-register-left">
+
+            <div class="fb-register-brand">
+
+                <div class="fb-register-brand-icon">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+
+                FindBack AI
+
+            </div>
+
+            <div class="fb-register-content">
+
+                <span class="fb-register-label">
+                    JOIN OUR SMART CAMPUS
+                </span>
+
+                <h2>
+                    Your Journey<br>
+                    Starts Here.
+                </h2>
+
+                <p>
+                    Create your account and become part of a smarter
+                    campus community. Find lost belongings, connect
+                    with people and experience AI-powered recovery.
+                </p>
+
+                <div class="fb-register-illustration">
+
+                    <div class="big-icon">
+                        <i class="fa-solid fa-user-plus"></i>
+                    </div>
+
+                    <div class="small-icons">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="fb-register-footer">
+                © FindBack AI | Smart Campus Lost & Found
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT REGISTER PANEL -->
+
+        <section class="fb-register-right">
+
+            <div class="fb-register-heading">
+
+                <span class="welcome">
+                    CREATE YOUR ACCOUNT
+                </span>
+
+                <h1>Get Started Today 🚀</h1>
+
+                <p>
+                    Fill in your details to join the FindBack AI community.
+                </p>
+
+            </div>
+
+
+            <!-- DJANGO MESSAGES -->
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="fb-register-alert">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+
+            <!-- REGISTER FORM -->
+
+            <form method="POST" class="fb-register-form">
+
+                {% csrf_token %}
+
+                {% for field in form %}
+
+                    <p>
+
+                        {{ field.label_tag }}
+
+                        {{ field }}
+
+                        {% if field.help_text %}
+                            <div class="helptext">
+                                {{ field.help_text|safe }}
+                            </div>
+                        {% endif %}
+
+                        {% if field.errors %}
+                            {{ field.errors }}
+                        {% endif %}
+
+                    </p>
+
+                {% endfor %}
+
+
+                {% if form.non_field_errors %}
+                    <div class="fb-register-alert">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+
+                <!-- SUBMIT BUTTON -->
+
+                <button type="submit" class="fb-register-submit">
+                    <i class="fa-solid fa-user-plus"></i>
+                    &nbsp; Create My Account 🚀
+                </button>
+
+            </form>
+
+
+            <!-- LOGIN LINK -->
+
+            <div class="fb-register-login">
+
+                Already have an account?
+
+                <a href="{% url 'login' %}">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    Login Now 👋
+                </a>
+
+            </div>
+
+
+            <!-- HOME LINK -->
+
+            <a href="{% url 'home' %}" class="fb-register-home">
+
+                <i class="fa-solid fa-house"></i>
+                &nbsp; Back to Home
+
+            </a>
+
+
+            <!-- SECURITY -->
+
+            <div class="fb-register-security">
+
+                <i class="fa-solid fa-shield-halved"></i>
+                Your information is protected with FindBack AI.
+
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+
+{% endblock %}

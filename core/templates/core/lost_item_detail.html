@@ -1,0 +1,279 @@
+{% extends "core/base.html" %}
+
+{% block title %}{{ item.item_name }} - FindBack{% endblock %}
+
+{% block content %}
+
+<style>
+
+/* MAIN CARD */
+
+.detail-container {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 35px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.06);
+    box-sizing: border-box;
+}
+
+.detail-container h1 {
+    color: #1e3a8a;
+    margin-bottom: 25px;
+}
+
+/* IMAGE */
+
+.item-image {
+    width: 300px;
+    max-width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 20px;
+}
+
+/* ITEM DETAILS */
+
+.detail-info {
+    color: #64748b;
+    line-height: 1.8;
+    margin-bottom: 22px;
+    font-size: 17px;
+}
+
+.detail-info p {
+    margin: 12px 0;
+}
+
+.detail-info strong {
+    color: #475569;
+}
+
+/* BUTTON ROW */
+
+.detail-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+/* COMMON BUTTON */
+
+.detail-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-width: 126px;
+    height: 55px;
+    padding: 0 25px;
+
+    box-sizing: border-box;
+    border: none;
+    border-radius: 11px;
+
+    color: #ffffff !important;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+
+    text-decoration: none !important;
+    cursor: pointer;
+    white-space: nowrap;
+    line-height: normal;
+}
+
+/* EDIT BUTTON */
+
+.edit-btn {
+    background: #2147c4 !important;
+}
+
+/* DELETE BUTTON */
+
+.delete-btn {
+    background: #e52323 !important;
+}
+
+/* BACK BUTTON */
+
+.back-btn {
+    background: #344258 !important;
+}
+
+/* REMOVE GLOBAL FORM STYLING */
+
+.detail-actions form.delete-form {
+    all: unset !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: auto !important;
+    height: auto !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    border: none !important;
+    outline: none !important;
+
+    background: transparent !important;
+    box-shadow: none !important;
+
+    box-sizing: border-box !important;
+}
+
+/* BUTTON HOVER */
+
+.detail-btn:hover {
+    opacity: 0.9;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .detail-container {
+        margin: 20px 10px;
+        padding: 20px;
+    }
+
+    .detail-actions {
+        gap: 10px;
+    }
+
+    .detail-btn {
+        min-width: 110px;
+        height: 48px;
+        padding: 0 15px;
+        font-size: 14px;
+    }
+
+    .item-image {
+        height: 190px;
+    }
+}
+
+</style>
+
+
+<section class="detail-container">
+
+    <h1>{{ item.item_name }}</h1>
+
+    {% if item.image %}
+
+        <p>
+            <img
+                src="{{ item.image.url }}"
+                alt="Photo of {{ item.item_name }}"
+                class="item-image"
+            >
+        </p>
+
+    {% endif %}
+
+
+    <!-- ITEM INFORMATION -->
+
+    <div class="detail-info">
+
+        <p>
+            <strong>Category:</strong>
+            {{ item.category }}
+        </p>
+
+        <p>
+            <strong>Colour:</strong>
+            {{ item.colour|default:"Not specified" }}
+        </p>
+
+        <p>
+            <strong>Description:</strong>
+            {{ item.description }}
+        </p>
+
+        <p>
+            <strong>Location:</strong>
+            {{ item.location }}
+        </p>
+
+        <p>
+            <strong>Date lost:</strong>
+            {{ item.date_lost }}
+        </p>
+
+        <p>
+            <strong>Status:</strong>
+            {{ item.get_status_display }}
+        </p>
+
+    </div>
+
+
+    <!-- ACTION BUTTONS -->
+
+    <div class="detail-actions">
+
+        {% if user.is_authenticated and user.id == item.reporter_id %}
+
+            <!-- EDIT -->
+
+            <a
+                href="{% url 'edit_lost_item' item.id %}"
+                class="detail-btn edit-btn"
+            >
+                <i class="fa-solid fa-pen"></i>
+                Edit Item
+            </a>
+
+
+            <!-- DELETE -->
+
+            <form
+                method="POST"
+                action="{% url 'delete_lost_item' item.id %}"
+                class="delete-form"
+                onsubmit="return confirm('Are you sure you want to permanently delete this lost item?');"
+            >
+
+                {% csrf_token %}
+
+                <button
+                    type="submit"
+                    class="detail-btn delete-btn"
+                >
+                    <i class="fa-solid fa-trash"></i>
+                    Delete Item
+                </button>
+
+            </form>
+
+        {% endif %}
+
+
+        <!-- BACK -->
+
+        <a
+            href="{% url 'lost_items' %}"
+            class="detail-btn back-btn"
+        >
+            <i class="fa-solid fa-arrow-left"></i>
+            Back to Lost Items
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

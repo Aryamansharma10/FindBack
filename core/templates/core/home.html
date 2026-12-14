@@ -1,0 +1,1081 @@
+
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}FindBack AI - Campus Lost & Found{% endblock %}
+
+{% block extra_css %}
+<style>
+
+/* =========================================
+   FINDBACK FULL WIDTH AI HOME
+========================================= */
+
+.fb-home {
+    --fb-primary: #536DFE;
+    --fb-purple: #8957F5;
+    --fb-dark: #172B4D;
+    --fb-border: rgba(255,255,255,.10);
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 25px;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+
+    background:
+        radial-gradient(ellipse at 5% 8%,
+            rgba(64,91,210,.23), transparent 35%),
+        radial-gradient(ellipse at 95% 30%,
+            rgba(132,72,220,.19), transparent 35%),
+        radial-gradient(ellipse at 45% 100%,
+            rgba(27,116,190,.16), transparent 40%),
+        linear-gradient(145deg,#080F20,#101B35 48%,#11152F);
+
+    color: #fff;
+}
+
+.fb-home::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background-image:
+        linear-gradient(rgba(135,158,255,.045) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(135,158,255,.045) 1px,transparent 1px);
+
+    background-size: 42px 42px;
+    mask-image: linear-gradient(to bottom,black,transparent 90%);
+}
+
+.fb-home::after {
+    content: "";
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    top: 20%;
+    left: -230px;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: 50%;
+    background: rgba(75,105,255,.14);
+    filter: blur(100px);
+    animation: fb-glow 9s ease-in-out infinite alternate;
+}
+
+@keyframes fb-glow {
+    from { transform: translate(0,0); opacity:.5; }
+    to { transform: translate(100px,80px); opacity:1; }
+}
+
+/* HERO */
+
+.fb-hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    min-height: 430px;
+    padding: 60px 55px;
+    border-radius: 22px;
+
+    background:
+        radial-gradient(circle at 85% 20%,rgba(137,87,245,.35),transparent 32%),
+        radial-gradient(circle at 10% 100%,rgba(83,109,254,.30),transparent 35%),
+        linear-gradient(120deg,#142440,#202F60 60%,#473B85);
+
+    box-shadow: 0 16px 40px rgba(0,0,0,.25);
+    display: flex;
+    align-items: center;
+}
+
+.fb-hero::before,
+.fb-hero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+}
+
+.fb-hero::before {
+    width: 430px;
+    height: 430px;
+    right: -130px;
+    top: -230px;
+}
+
+.fb-hero::after {
+    width: 330px;
+    height: 330px;
+    right: 40px;
+    bottom: -240px;
+}
+
+.fb-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 650px;
+}
+
+.fb-ai-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 15px;
+    border: 1px solid rgba(255,255,255,.19);
+    border-radius: 30px;
+    color: #E4E8FF;
+    background: rgba(255,255,255,.10);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 24px;
+    backdrop-filter: blur(10px);
+}
+
+.fb-ai-badge i {
+    color: #B9C8FF;
+}
+
+.fb-hero h1 {
+    color: #fff;
+    font-size: clamp(36px,5vw,57px);
+    line-height: 1.13;
+    font-weight: 850;
+    letter-spacing: -2px;
+    margin: 0 0 20px;
+}
+
+.fb-hero h1 span {
+    background: linear-gradient(90deg,#9CBFFF,#D0A5FF,#FFB8E5);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.fb-hero-description {
+    max-width: 590px;
+    color: #D3DCF2;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 28px;
+}
+
+.fb-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.fb-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 14px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 750;
+    transition: .25s ease;
+}
+
+.fb-action-primary {
+    color: #fff;
+    background: linear-gradient(110deg,#607EFF,#8D5DF6);
+    box-shadow: 0 8px 22px rgba(100,111,255,.28);
+}
+
+.fb-action-primary:hover {
+    color: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(100,111,255,.4);
+}
+
+.fb-action-secondary {
+    color: #fff;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.32);
+}
+
+.fb-action-secondary:hover {
+    color: #fff;
+    background: rgba(255,255,255,.17);
+    transform: translateY(-3px);
+}
+
+/* HERO AI VISUAL */
+
+.fb-hero-visual {
+    position: absolute;
+    right: 9%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 225px;
+    height: 225px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255,255,255,.13);
+    border-radius: 50%;
+    background: radial-gradient(circle,rgba(153,139,255,.27),rgba(255,255,255,.025) 68%);
+    box-shadow: 0 0 65px rgba(135,110,255,.17);
+}
+
+.fb-orbit {
+    position: absolute;
+    width: 175px;
+    height: 175px;
+    border: 1px dashed rgba(192,201,255,.48);
+    border-radius: 50%;
+    animation: fb-rotate 22s linear infinite;
+}
+
+.fb-brain {
+    color: #B8C9FF;
+    font-size: 78px;
+    filter: drop-shadow(0 0 23px #788CFF);
+}
+
+.fb-floating-icon {
+    position: absolute;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 14px;
+    background: rgba(255,255,255,.13);
+    color: #fff;
+    font-size: 18px;
+    backdrop-filter: blur(10px);
+}
+
+.fb-floating-one { top: 5px; right: 10px; }
+.fb-floating-two { bottom: 15px; left: 0; }
+.fb-floating-three { bottom: 0; right: 10px; }
+
+@keyframes fb-rotate {
+    to { transform: rotate(360deg); }
+}
+
+/* STATISTICS */
+
+.fb-stats {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 17px;
+    margin-top: 25px;
+}
+
+.fb-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 21px;
+    background: rgba(255,255,255,.96);
+    border: 1px solid #E8EDF5;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0,0,0,.12);
+    transition: .25s;
+}
+
+.fb-stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(0,0,0,.20);
+}
+
+.fb-stat-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    font-size: 19px;
+}
+
+.fb-stat-lost { background:#EEF1FF; color:#536DFE; }
+.fb-stat-found { background:#E8F8F2; color:#16A47A; }
+.fb-stat-returned { background:#F3ECFF; color:#8957F5; }
+
+.fb-stat-card strong {
+    display: block;
+    color: #172B4D;
+    font-size: 25px;
+    font-weight: 850;
+    line-height: 1.2;
+}
+
+.fb-stat-card span {
+    display: block;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 4px;
+}
+
+/* SECTION HEADINGS */
+
+.fb-section {
+    margin-top: 42px;
+}
+
+.fb-section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.fb-section-label {
+    display: inline-block;
+    color: #B6A0FF;
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: 1.6px;
+    margin-bottom: 8px;
+}
+
+.fb-section-heading h2 {
+    color: #F1F5FF;
+    font-size: 25px;
+    font-weight: 850;
+    margin: 0 0 7px;
+}
+
+.fb-section-heading p {
+    color: #AEBBD3;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* FEATURE CARDS */
+
+.fb-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 18px;
+}
+
+.fb-feature-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+    padding: 25px;
+    background: #fff;
+    border: 1px solid #E8EDF5;
+    border-radius: 17px;
+    box-shadow: 0 5px 18px rgba(0,0,0,.12);
+    transition: .3s ease;
+}
+
+.fb-feature-card:hover {
+    transform: translateY(-5px);
+    border-color: #C8D0FF;
+    box-shadow: 0 14px 30px rgba(63,73,150,.20);
+}
+
+.fb-feature-icon {
+    width: 53px;
+    height: 53px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    font-size: 21px;
+    margin-bottom: 19px;
+}
+
+.fb-lost-icon { background:#EEF1FF; color:#536DFE; }
+.fb-found-icon { background:#E8F8F2; color:#16A47A; }
+.fb-ai-icon { background:#F3ECFF; color:#8957F5; }
+
+.fb-feature-card h3 {
+    color: #172B4D;
+    font-size: 17px;
+    font-weight: 800;
+    margin: 0 0 9px;
+}
+
+.fb-feature-card p {
+    color: #475569;
+    font-size: 12.5px;
+    line-height: 1.8;
+    margin-bottom: 19px;
+}
+
+.fb-feature-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #4658D8;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    margin-top: auto;
+    transition: .2s;
+}
+
+.fb-feature-link:hover {
+    color: #6845C9;
+    gap: 13px;
+}
+
+/* AI HIGHLIGHT */
+
+.fb-ai-highlight {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    margin-top: 30px;
+    padding: 28px 30px;
+    border-radius: 18px;
+    background: linear-gradient(110deg,#F0F2FF,#F8F3FF);
+    border: 1px solid #E5E5FA;
+}
+
+.fb-ai-highlight-content {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+}
+
+.fb-ai-highlight h3 {
+    color: #172B4D;
+    font-size: 20px;
+    font-weight: 850;
+    margin: 0 0 8px;
+}
+
+.fb-ai-highlight p {
+    color: #475569;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.fb-ai-highlight-icon {
+    width: 62px;
+    height: 62px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18px;
+    background: #fff;
+    color: #7958E8;
+    font-size: 27px;
+    box-shadow: 0 5px 18px rgba(90,80,180,.09);
+}
+
+.fb-ai-highlight .fb-section-label {
+    color: #6545C7;
+}
+
+.fb-ai-highlight-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 17px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #5969E9;
+    color: #fff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 750;
+    transition: .25s;
+}
+
+.fb-ai-highlight-btn:hover {
+    background: #7958E8;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* USER DASHBOARD */
+
+.fb-welcome {
+    margin-top: 32px;
+    padding: 27px 29px;
+    border-radius: 18px;
+    border: 1px solid #E5E8F5;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    box-shadow: 0 5px 18px rgba(0,0,0,.12);
+}
+
+.fb-welcome-label {
+    color: #6545C7;
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: 1.5px;
+    display: inline-block;
+    margin-bottom: 9px;
+}
+
+.fb-welcome h2 {
+    color: #172B4D;
+    font-size: 23px;
+    font-weight: 850;
+    margin: 0 0 7px;
+}
+
+.fb-welcome p {
+    color: #475569;
+    font-size: 13px;
+    margin: 0;
+    line-height: 1.7;
+}
+
+.fb-welcome-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.fb-welcome-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 15px;
+    border-radius: 9px;
+    background: #F8F9FD;
+    border: 1px solid #E7EAF2;
+    color: #334155;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 750;
+    transition: .2s;
+}
+
+.fb-welcome-btn:hover {
+    background: #5969E9;
+    color: #fff;
+    border-color: #5969E9;
+}
+
+/* GUEST CTA */
+
+.fb-guest-cta {
+    margin-top: 32px;
+    padding: 32px;
+    border-radius: 19px;
+    background: linear-gradient(110deg,#192C58,#5949A8);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.fb-guest-cta h2 {
+    color: #fff;
+    font-size: 24px;
+    font-weight: 850;
+    margin: 0 0 8px;
+}
+
+.fb-guest-cta p {
+    color: #D8DDF6;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.fb-guest-cta .fb-section-label {
+    color: #D5C8FF;
+}
+
+.fb-guest-cta .fb-action-secondary {
+    background: #fff;
+    color: #5148A3;
+    border-color: #fff;
+}
+
+.fb-guest-cta .fb-action-secondary:hover {
+    background: #EEF0FF;
+    color: #5148A3;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1050px) {
+    .fb-hero-visual {
+        right: 3%;
+        opacity: .45;
+    }
+
+    .fb-hero-content {
+        max-width: 78%;
+    }
+}
+
+@media(max-width:800px) {
+    .fb-home {
+        padding: 16px;
+    }
+
+    .fb-hero {
+        padding: 45px 30px;
+    }
+
+    .fb-hero-visual {
+        display: none;
+    }
+
+    .fb-hero-content {
+        max-width: 100%;
+    }
+
+    .fb-feature-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .fb-ai-highlight {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+}
+
+@media(max-width:600px) {
+    .fb-home {
+        padding: 11px;
+    }
+
+    .fb-hero {
+        min-height: 400px;
+        padding: 37px 22px;
+    }
+
+    .fb-hero h1 {
+        font-size: 37px;
+        letter-spacing: -1.3px;
+    }
+
+    .fb-hero-description {
+        font-size: 13px;
+    }
+
+    .fb-hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .fb-action {
+        width: 100%;
+    }
+
+    .fb-stats {
+        grid-template-columns: 1fr;
+        gap: 11px;
+    }
+
+    .fb-stat-card {
+        padding: 16px;
+    }
+
+    .fb-feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .fb-feature-card {
+        min-height: 220px;
+    }
+
+    .fb-section-heading h2 {
+        font-size: 21px;
+    }
+
+    .fb-ai-highlight {
+        padding: 22px;
+    }
+
+    .fb-ai-highlight-content {
+        align-items: flex-start;
+    }
+
+    .fb-ai-highlight-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .fb-welcome {
+        padding: 22px;
+    }
+
+    .fb-welcome h2 {
+        font-size: 20px;
+    }
+
+    .fb-welcome-actions {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .fb-welcome-btn {
+        width: 100%;
+    }
+
+    .fb-guest-cta {
+        padding: 25px 21px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .fb-home::after,
+    .fb-orbit {
+        animation: none;
+    }
+
+    .fb-feature-card,
+    .fb-action,
+    .fb-welcome-btn {
+        transition: none;
+    }
+}
+
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="fb-home">
+
+    <!-- HERO SECTION -->
+
+    <section class="fb-hero">
+
+        <div class="fb-hero-content">
+
+            <div class="fb-ai-badge">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                AI POWERED CAMPUS PLATFORM
+            </div>
+
+            <h1>
+                Lost Something?<br>
+                <span>Let AI Find It For You.</span>
+            </h1>
+
+            <p class="fb-hero-description">
+                Welcome to FindBack — your intelligent campus lost and
+                found platform. Report missing belongings, discover found
+                items and reconnect with their rightful owners through
+                smart matching.
+            </p>
+
+            <div class="fb-hero-actions">
+
+                <a href="{% url 'lost_items' %}"
+                   class="fb-action fb-action-primary">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    Explore Lost Items
+                </a>
+
+                <a href="{% url 'found_items' %}"
+                   class="fb-action fb-action-secondary">
+                    <i class="fa-solid fa-box-open"></i>
+                    Explore Found Items
+                </a>
+
+            </div>
+        </div>
+
+        <div class="fb-hero-visual">
+
+            <div class="fb-orbit"></div>
+
+            <i class="fa-solid fa-brain fb-brain"></i>
+
+            <div class="fb-floating-icon fb-floating-one">
+                <i class="fa-solid fa-location-dot"></i>
+            </div>
+
+            <div class="fb-floating-icon fb-floating-two">
+                <i class="fa-solid fa-box"></i>
+            </div>
+
+            <div class="fb-floating-icon fb-floating-three">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- LIVE DATABASE STATISTICS -->
+
+    <section class="fb-stats">
+
+        <div class="fb-stat-card">
+            <div class="fb-stat-icon fb-stat-lost">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+            <div>
+                <strong>{{ lost_count|default:0 }}</strong>
+                <span>Lost Items Reported</span>
+            </div>
+        </div>
+
+        <div class="fb-stat-card">
+            <div class="fb-stat-icon fb-stat-found">
+                <i class="fa-solid fa-box-open"></i>
+            </div>
+            <div>
+                <strong>{{ found_count|default:0 }}</strong>
+                <span>Found Items Reported</span>
+            </div>
+        </div>
+
+        <div class="fb-stat-card">
+            <div class="fb-stat-icon fb-stat-returned">
+                <i class="fa-solid fa-handshake"></i>
+            </div>
+            <div>
+                <strong>{{ returned_count|default:0 }}</strong>
+                <span>Items Returned</span>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES -->
+
+    <section class="fb-section">
+
+        <div class="fb-section-heading">
+            <div>
+                <span class="fb-section-label">EXPLORE FINDBACK</span>
+                <h2>Everything You Need</h2>
+                <p>Smart tools to help you reconnect with your belongings.</p>
+            </div>
+        </div>
+
+        <div class="fb-feature-grid">
+
+            <div class="fb-feature-card">
+
+                <div class="fb-feature-icon fb-lost-icon">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+
+                <h3>Report Lost Items</h3>
+
+                <p>
+                    Lost your phone, wallet, books or something important?
+                    Report your missing belongings and keep track of them.
+                </p>
+
+                {% if user.is_authenticated %}
+                    <a href="{% url 'report_lost' %}" class="fb-feature-link">
+                        Report Lost Item
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                {% else %}
+                    <a href="{% url 'login' %}" class="fb-feature-link">
+                        Login to Report
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                {% endif %}
+
+            </div>
+
+
+            <div class="fb-feature-card">
+
+                <div class="fb-feature-icon fb-found-icon">
+                    <i class="fa-solid fa-box-open"></i>
+                </div>
+
+                <h3>Report Found Items</h3>
+
+                <p>
+                    Found something on campus? Upload its details
+                    and help its rightful owner get it back safely.
+                </p>
+
+                {% if user.is_authenticated %}
+                    <a href="{% url 'report_found' %}" class="fb-feature-link">
+                        Report Found Item
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                {% else %}
+                    <a href="{% url 'login' %}" class="fb-feature-link">
+                        Login to Report
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                {% endif %}
+
+            </div>
+
+
+            <div class="fb-feature-card">
+
+                <div class="fb-feature-icon fb-ai-icon">
+                    <i class="fa-solid fa-brain"></i>
+                </div>
+
+                <h3>AI Smart Matching</h3>
+
+                <p>
+                    Discover possible matches between lost and found
+                    reports and improve the chance of recovering belongings.
+                </p>
+
+                <a href="{% url 'matches' %}" class="fb-feature-link">
+                    Explore AI Matches
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- AI HIGHLIGHT -->
+
+    <section class="fb-ai-highlight">
+
+        <div class="fb-ai-highlight-content">
+
+            <div class="fb-ai-highlight-icon">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </div>
+
+            <div>
+                <span class="fb-section-label">INTELLIGENT RECOVERY</span>
+
+                <h3>Let AI Help You Find the Right Match</h3>
+
+                <p>
+                    FindBack helps connect lost and found reports
+                    using intelligent matching.
+                </p>
+            </div>
+
+        </div>
+
+        <a href="{% url 'matches' %}" class="fb-ai-highlight-btn">
+            View AI Matches
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+    </section>
+
+
+    <!-- LOGGED IN USER -->
+
+    {% if user.is_authenticated %}
+
+        <section class="fb-welcome">
+
+            <div>
+
+                <span class="fb-welcome-label">
+                    YOUR FINDBACK DASHBOARD
+                </span>
+
+                <h2>
+                    Welcome back, {{ user.username }}!
+                    <i class="fa-solid fa-hand-sparkles"
+                       style="color:#8B68F5;"></i>
+                </h2>
+
+                <p>
+                    Manage your claims, track updates and stay connected
+                    with your campus community.
+                </p>
+
+            </div>
+
+            <div class="fb-welcome-actions">
+
+                <a href="{% url 'my_claims' %}" class="fb-welcome-btn">
+                    <i class="fa-solid fa-file-circle-check"></i>
+                    My Claims
+                </a>
+
+                <a href="{% url 'notifications' %}" class="fb-welcome-btn">
+                    <i class="fa-solid fa-bell"></i>
+                    Notifications
+                </a>
+
+                <a href="{% url 'conversation_list' %}" class="fb-welcome-btn">
+                    <i class="fa-solid fa-comments"></i>
+                    Conversations
+                </a>
+
+            </div>
+
+        </section>
+
+    {% else %}
+
+        <!-- GUEST CTA -->
+
+        <section class="fb-guest-cta">
+
+            <div>
+
+                <span class="fb-section-label">
+                    JOIN THE FINDBACK COMMUNITY
+                </span>
+
+                <h2>Let's Find What Matters.</h2>
+
+                <p>
+                    Create your account and make your campus
+                    a better place through smart lost and found.
+                </p>
+
+            </div>
+
+            <div class="fb-hero-actions">
+
+                <a href="{% url 'register' %}"
+                   class="fb-action fb-action-primary">
+                    <i class="fa-solid fa-user-plus"></i>
+                    Create Account
+                </a>
+
+                <a href="{% url 'login' %}"
+                   class="fb-action fb-action-secondary">
+                    Login
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </section>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

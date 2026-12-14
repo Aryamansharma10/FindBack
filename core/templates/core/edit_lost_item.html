@@ -1,0 +1,314 @@
+
+{% extends "core/base.html" %}
+
+{% block title %}Edit Lost Item - FindBack{% endblock %}
+
+{% block content %}
+
+<style>
+
+/* MAIN WRAPPER */
+
+.edit-wrapper {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 35px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.06);
+    box-sizing: border-box;
+}
+
+.edit-wrapper h1 {
+    color: #1e3a8a;
+    margin-bottom: 8px;
+    font-size: 30px;
+}
+
+.subtitle {
+    color: #64748b;
+    margin-bottom: 30px;
+    font-size: 15px;
+}
+
+/* FORM GROUP */
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 9px;
+    color: #334155;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+/* INPUTS */
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    display: block;
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    box-sizing: border-box;
+    font-size: 15px;
+    font-family: inherit;
+    color: #334155;
+    background: #ffffff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+}
+
+/* FILE INPUT */
+
+.form-group input[type="file"] {
+    padding: 11px;
+    background: #f8fafc;
+}
+
+/* CURRENT IMAGE */
+
+.current-image {
+    margin: 12px 0 18px;
+    color: #334155;
+}
+
+.current-image img {
+    display: block;
+    width: 250px;
+    max-width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    margin-top: 12px;
+}
+
+.image-note {
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 9px;
+}
+
+/* ERRORS */
+
+.error-list {
+    color: #dc2626;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.error-list ul {
+    padding-left: 20px;
+}
+
+/* BUTTONS */
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+}
+
+.save-btn,
+.cancel-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 145px;
+    height: 52px;
+    padding: 0 23px;
+
+    box-sizing: border-box;
+    border: none;
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+/* SAVE BUTTON */
+
+.save-btn {
+    background: #2147c4;
+    color: #ffffff;
+}
+
+.save-btn:hover {
+    background: #193ba8;
+}
+
+/* CANCEL BUTTON */
+
+.cancel-btn {
+    background: #344258;
+    color: #ffffff;
+}
+
+.cancel-btn:hover {
+    background: #263449;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .edit-wrapper {
+        margin: 20px 10px;
+        padding: 22px;
+    }
+
+    .edit-wrapper h1 {
+        font-size: 25px;
+    }
+
+    .actions {
+        gap: 10px;
+    }
+
+    .save-btn,
+    .cancel-btn {
+        min-width: 120px;
+        height: 48px;
+        padding: 0 16px;
+        font-size: 14px;
+    }
+}
+
+</style>
+
+
+<section class="edit-wrapper">
+
+    <h1>
+        <i class="fa-solid fa-pen-to-square"></i>
+        Edit Lost Item
+    </h1>
+
+    <p class="subtitle">
+        Update your lost item information.
+    </p>
+
+
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        {% for field in form %}
+
+            <div class="form-group">
+
+                <label for="{{ field.id_for_label }}">
+                    {{ field.label }}
+                </label>
+
+
+                {% if field.name == "image" %}
+
+                    {% if item.image %}
+
+                        <div class="current-image">
+
+                            <strong>Current Image:</strong>
+
+                            <img
+                                src="{{ item.image.url }}"
+                                alt="{{ item.item_name }}"
+                            >
+
+                        </div>
+
+                    {% endif %}
+
+                    {{ field }}
+
+                    <p class="image-note">
+                        Upload a new image only if you want to replace the current image.
+                    </p>
+
+                {% else %}
+
+                    {{ field }}
+
+                {% endif %}
+
+
+                {% if field.help_text %}
+                    <p class="image-note">
+                        {{ field.help_text }}
+                    </p>
+                {% endif %}
+
+
+                {% if field.errors %}
+
+                    <div class="error-list">
+                        {{ field.errors }}
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+
+        {% if form.non_field_errors %}
+
+            <div class="error-list">
+                {{ form.non_field_errors }}
+            </div>
+
+        {% endif %}
+
+
+        <!-- ACTION BUTTONS -->
+
+        <div class="actions">
+
+            <button type="submit" class="save-btn">
+                <i class="fa-solid fa-floppy-disk"></i>
+                Save Changes
+            </button>
+
+            <a
+                href="{% url 'lost_item_detail' item.id %}"
+                class="cancel-btn"
+            >
+                <i class="fa-solid fa-arrow-left"></i>
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

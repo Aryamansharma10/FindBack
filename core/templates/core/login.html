@@ -1,0 +1,625 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}Login - FindBack AI{% endblock %}
+
+{% block extra_css %}
+<style>
+/* =====================================
+   FINDBACK AI - PREMIUM LOGIN PAGE
+===================================== */
+
+.fb-login,
+.fb-login * {
+    box-sizing: border-box;
+}
+
+.fb-login {
+    width: 100%;
+    min-height: 78vh;
+    padding: 45px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Inter', sans-serif;
+}
+
+.fb-login-wrapper {
+    width: 100%;
+    max-width: 1050px;
+    min-height: 570px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #ffffff;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 25px 75px rgba(35, 45, 100, 0.18);
+    border: 1px solid rgba(255,255,255,0.8);
+}
+
+/* LEFT SIDE */
+
+.fb-login-left {
+    position: relative;
+    padding: 55px 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: white;
+    overflow: hidden;
+    background: linear-gradient(145deg, #243BCE 0%, #6554E8 50%, #9149D8 100%);
+}
+
+.fb-login-left::before {
+    content: "";
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.09);
+    top: -120px;
+    right: -110px;
+}
+
+.fb-login-left::after {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.07);
+    bottom: -100px;
+    left: -100px;
+}
+
+.fb-login-brand,
+.fb-login-content,
+.fb-login-left-footer {
+    position: relative;
+    z-index: 2;
+}
+
+.fb-login-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 21px;
+    font-weight: 850;
+    color: #fff;
+}
+
+.fb-login-brand-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.19);
+    border: 1px solid rgba(255,255,255,0.3);
+    font-size: 22px;
+}
+
+.fb-login-content {
+    margin-top: 45px;
+    margin-bottom: 35px;
+}
+
+.fb-login-label {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 30px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.23);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.fb-login-content h2 {
+    color: #fff !important;
+    font-size: clamp(29px, 3.5vw, 43px);
+    line-height: 1.2;
+    font-weight: 850;
+    margin: 22px 0 17px;
+}
+
+.fb-login-content p {
+    color: rgba(255,255,255,0.82) !important;
+    font-size: 14px;
+    line-height: 1.9;
+    max-width: 370px;
+}
+
+.fb-login-illustration {
+    margin-top: 30px;
+    width: 100%;
+    min-height: 125px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 17px;
+}
+
+.fb-login-illustration .big-icon {
+    width: 105px;
+    height: 105px;
+    border-radius: 28px;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.23);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 52px;
+    color: #fff;
+    transform: rotate(-5deg);
+}
+
+.fb-login-illustration .small-icon {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    font-size: 23px;
+    color: rgba(255,255,255,0.85);
+}
+
+.fb-login-left-footer {
+    color: rgba(255,255,255,0.72);
+    font-size: 11px;
+}
+
+/* RIGHT SIDE */
+
+.fb-login-right {
+    padding: 55px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #ffffff;
+}
+
+.fb-login-heading {
+    margin-bottom: 30px;
+}
+
+.fb-login-heading .welcome {
+    color: #6955E8;
+    font-size: 12px;
+    font-weight: 850;
+    letter-spacing: 1.7px;
+    text-transform: uppercase;
+}
+
+.fb-login-heading h1 {
+    color: #172554 !important;
+    font-size: 33px;
+    font-weight: 850;
+    margin: 12px 0 9px;
+}
+
+.fb-login-heading p {
+    color: #8490A5 !important;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* ALERTS */
+
+.fb-login-alert {
+    padding: 12px 14px;
+    margin-bottom: 17px;
+    border-radius: 11px;
+    background: #FFF1F2;
+    border: 1px solid #FECDD3;
+    color: #BE123C;
+    font-size: 12px;
+}
+
+/* INPUTS */
+
+.fb-login-group {
+    margin-bottom: 21px;
+}
+
+.fb-login-group label {
+    display: block;
+    color: #34415B;
+    font-size: 13px;
+    font-weight: 750;
+    margin-bottom: 9px;
+}
+
+.fb-login-input {
+    position: relative;
+}
+
+.fb-login-input > i {
+    position: absolute;
+    top: 50%;
+    left: 16px;
+    transform: translateY(-50%);
+    color: #8581E9;
+    font-size: 15px;
+    pointer-events: none;
+}
+
+.fb-login-input input {
+    width: 100% !important;
+    height: 53px !important;
+    padding: 0 46px !important;
+    border: 1.5px solid #E4E8F1 !important;
+    border-radius: 12px !important;
+    background: #F8FAFF !important;
+    color: #1E293B !important;
+    font-size: 13px !important;
+    outline: none !important;
+    box-shadow: none !important;
+    transition: 0.25s ease;
+}
+
+.fb-login-input input:focus {
+    border-color: #7665ED !important;
+    background: #fff !important;
+    box-shadow: 0 0 0 4px rgba(118,101,237,0.10) !important;
+}
+
+.fb-login-input input::placeholder {
+    color: #A5AEC0 !important;
+}
+
+.fb-login-eye {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent !important;
+    border: none !important;
+    color: #7D879B !important;
+    cursor: pointer;
+    padding: 7px;
+}
+
+/* LOGIN BUTTON */
+
+.fb-login-submit {
+    width: 100% !important;
+    height: 54px !important;
+    margin-top: 7px;
+    border: none !important;
+    border-radius: 12px !important;
+    background: linear-gradient(110deg, #536DFE, #8957F5) !important;
+    color: #fff !important;
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    cursor: pointer;
+    box-shadow: 0 9px 22px rgba(83,109,254,0.25);
+    transition: 0.25s ease;
+}
+
+.fb-login-submit:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 13px 27px rgba(83,109,254,0.34);
+}
+
+/* LINKS */
+
+.fb-login-register {
+    text-align: center;
+    margin-top: 26px;
+    color: #7B879B;
+    font-size: 13px;
+}
+
+.fb-login-register a {
+    color: #6655E8 !important;
+    text-decoration: none !important;
+    font-weight: 850;
+}
+
+.fb-login-register a:hover {
+    text-decoration: underline !important;
+}
+
+.fb-login-home {
+    display: block;
+    width: fit-content;
+    margin: 22px auto 0;
+    color: #7D879B !important;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none !important;
+}
+
+.fb-login-home:hover {
+    color: #6655E8 !important;
+}
+
+.fb-login-security {
+    text-align: center;
+    margin-top: 30px;
+    color: #A0AABC;
+    font-size: 11px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 800px) {
+    .fb-login {
+        padding: 25px 12px;
+    }
+
+    .fb-login-wrapper {
+        max-width: 520px;
+        grid-template-columns: 1fr;
+    }
+
+    .fb-login-left {
+        padding: 30px 28px;
+        min-height: 260px;
+    }
+
+    .fb-login-content {
+        margin: 28px 0 0;
+    }
+
+    .fb-login-content h2 {
+        font-size: 30px;
+        margin: 14px 0 10px;
+    }
+
+    .fb-login-content p {
+        font-size: 12px;
+    }
+
+    .fb-login-illustration {
+        display: none;
+    }
+
+    .fb-login-left-footer {
+        margin-top: 22px;
+    }
+
+    .fb-login-right {
+        padding: 35px 28px;
+    }
+}
+
+@media(max-width: 420px) {
+    .fb-login-right {
+        padding: 30px 20px;
+    }
+
+    .fb-login-left {
+        padding: 27px 22px;
+    }
+
+    .fb-login-heading h1 {
+        font-size: 27px;
+    }
+
+    .fb-login-content h2 {
+        font-size: 27px;
+    }
+}
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="fb-login">
+
+    <div class="fb-login-wrapper">
+
+        <!-- LEFT BRANDING PANEL -->
+
+        <section class="fb-login-left">
+
+            <div class="fb-login-brand">
+                <div class="fb-login-brand-icon">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+                FindBack AI
+            </div>
+
+            <div class="fb-login-content">
+
+                <span class="fb-login-label">
+                    SMART CAMPUS SOLUTION
+                </span>
+
+                <h2>
+                    Find What<br>
+                    Matters to You.
+                </h2>
+
+                <p>
+                    Welcome to your smart campus lost and found platform.
+                    Connect, discover and recover your lost belongings
+                    with the power of AI.
+                </p>
+
+                <div class="fb-login-illustration">
+                    <div class="big-icon">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+
+                    <div class="small-icon">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="fb-login-left-footer">
+                © FindBack AI | Smart Campus Lost & Found
+            </div>
+
+        </section>
+
+        <!-- RIGHT LOGIN PANEL -->
+
+        <section class="fb-login-right">
+
+            <div class="fb-login-heading">
+
+                <span class="welcome">
+                    WELCOME BACK
+                </span>
+
+                <h1>Login to Account</h1>
+
+                <p>
+                    Enter your details to access your FindBack AI account.
+                </p>
+
+            </div>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="fb-login-alert">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            {% if form.errors %}
+                <div class="fb-login-alert">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    Invalid username or password. Please try again.
+                </div>
+            {% endif %}
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="fb-login-group">
+
+                    <label for="fb_username">
+                        Username
+                    </label>
+
+                    <div class="fb-login-input">
+
+                        <i class="fa-solid fa-user"></i>
+
+                        <input
+                            type="text"
+                            name="username"
+                            id="fb_username"
+                            placeholder="Enter your username"
+                            autocomplete="username"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+                <div class="fb-login-group">
+
+                    <label for="fb_password">
+                        Password
+                    </label>
+
+                    <div class="fb-login-input">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        <input
+                            type="password"
+                            name="password"
+                            id="fb_password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="fb-login-eye"
+                            id="fb_toggle_password"
+                            aria-label="Show password">
+
+                            <i class="fa-solid fa-eye"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <button type="submit" class="fb-login-submit">
+
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    &nbsp; Login Now
+
+                </button>
+
+            </form>
+
+            <div class="fb-login-register">
+
+                Don't have an account?
+                <a href="{% url 'register' %}">
+                    Create Account
+                </a>
+
+            </div>
+
+            <a href="{% url 'home' %}" class="fb-login-home">
+
+                <i class="fa-solid fa-house"></i>
+                &nbsp; Back to Home
+
+            </a>
+
+            <div class="fb-login-security">
+
+                <i class="fa-solid fa-shield-halved"></i>
+                Your account is protected with secure login.
+
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const toggle = document.getElementById("fb_toggle_password");
+    const password = document.getElementById("fb_password");
+
+    if (toggle && password) {
+
+        toggle.addEventListener("click", function () {
+
+            const hidden = password.type === "password";
+
+            password.type = hidden ? "text" : "password";
+
+            toggle.innerHTML = hidden
+                ? '<i class="fa-solid fa-eye-slash"></i>'
+                : '<i class="fa-solid fa-eye"></i>';
+
+            toggle.setAttribute(
+                "aria-label",
+                hidden ? "Hide password" : "Show password"
+            );
+
+        });
+
+    }
+
+});
+</script>
+{% endblock %}

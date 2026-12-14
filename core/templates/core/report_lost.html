@@ -1,0 +1,18 @@
+{% extends "core/base.html" %}
+
+{% block title %}Report a Lost Item - FindBack{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Report a Lost Item</h1>
+    <p>Item ki details bharo. Photo optional hai.</p>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn" type="submit">Submit Lost Item</button>
+    </form>
+
+    <p><a href="{% url 'home' %}">Back to home</a></p>
+</section>
+{% endblock %}

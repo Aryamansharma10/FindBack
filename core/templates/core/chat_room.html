@@ -1,0 +1,916 @@
+
+{% extends "core/base.html" %}
+
+{% block title %}Private Chat - FindBack{% endblock %}
+
+{% block content %}
+
+<style>
+/* =================================
+   PRIVATE CHAT - FINDBACK AI
+================================= */
+
+.chat-page {
+    width: 100%;
+    max-width: 900px;
+    margin: 22px auto;
+    padding: 0 12px 30px;
+    color: #26344d;
+}
+
+.chat-container {
+    background: #fff;
+    border: 1px solid #e5e9f5;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 45px rgba(36, 49, 100, .10);
+}
+
+/* HEADER */
+
+.chat-header {
+    min-height: 82px;
+    padding: 15px 23px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(115deg, #182b55, #3949ab, #7452d9);
+    color: white;
+}
+
+.chat-header::after {
+    content: "";
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    right: -65px;
+    top: -125px;
+    border: 28px solid rgba(255,255,255,.07);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.back-link {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    color: white;
+    font-size: 17px;
+    background: rgba(255,255,255,.10);
+    border: 1px solid rgba(255,255,255,.15);
+    transition: .2s;
+}
+
+.back-link:hover {
+    background: rgba(255,255,255,.23);
+    color: white;
+    transform: translateX(-3px);
+}
+
+.avatar {
+    width: 47px;
+    height: 47px;
+    min-width: 47px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: linear-gradient(135deg,#dbeafe,#c4b5fd);
+    color: #3949ab;
+    font-size: 20px;
+    font-weight: 800;
+    border: 2px solid rgba(255,255,255,.65);
+    box-shadow: 0 4px 12px rgba(0,0,0,.12);
+}
+
+.header-info {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.header-info h2 {
+    margin: 0;
+    color: white;
+    font-size: 16px;
+    font-weight: 750;
+    letter-spacing: -.3px;
+    overflow-wrap: anywhere;
+}
+
+.header-info p {
+    margin: 5px 0 0;
+    color: #dce3ff;
+    font-size: 11px;
+}
+
+.header-info p i {
+    margin-right: 4px;
+    color: #a5f3fc;
+}
+
+.private-badge {
+    padding: 9px 13px;
+    position: relative;
+    z-index: 1;
+    border-radius: 30px;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.20);
+    color: white;
+    font-size: 11px;
+    font-weight: 650;
+}
+
+/* ITEM INFORMATION */
+
+.item-info {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 13px;
+    background: linear-gradient(100deg,#f2f3ff,#f8f5ff);
+    border-bottom: 1px solid #e9e8fa;
+    font-size: 11px;
+    color: #78839b;
+}
+
+.item-detail {
+    color: #5752bd;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.approved-badge {
+    padding: 6px 11px;
+    background: #e5f9ef;
+    color: #168653;
+    border: 1px solid #c7eed9;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 750;
+}
+
+/* CHAT MESSAGES */
+
+.chat-messages {
+    height: 460px;
+    overflow-y: auto;
+    padding: 25px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background:
+        radial-gradient(circle at 10% 10%,rgba(99,102,241,.045),transparent 30%),
+        radial-gradient(circle at 90% 90%,rgba(139,92,246,.045),transparent 30%),
+        #f8f9fd;
+    background-size: auto;
+    scroll-behavior: smooth;
+}
+
+.chat-messages::-webkit-scrollbar {
+    width: 5px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+    background: #c7c9e9;
+    border-radius: 20px;
+}
+
+.chat-messages::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* MESSAGE BUBBLES */
+
+.message {
+    position: relative;
+    max-width: 70%;
+    min-width: 100px;
+    padding: 12px 15px 9px;
+    border-radius: 16px;
+    overflow-wrap: anywhere;
+    animation: messageIn .22s ease;
+}
+
+@keyframes messageIn {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.received {
+    align-self: flex-start;
+    background: #fff;
+    color: #303c56;
+    border: 1px solid #e8e9f3;
+    border-bottom-left-radius: 4px;
+    box-shadow: 0 4px 13px rgba(42,48,90,.045);
+}
+
+.sent {
+    align-self: flex-end;
+    background: linear-gradient(135deg,#e5eaff,#e9e2ff);
+    color: #30336e;
+    border: 1px solid #d9d8fa;
+    border-bottom-right-radius: 4px;
+    box-shadow: 0 4px 13px rgba(92,80,180,.07);
+}
+
+.message-sender {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 11px;
+    font-weight: 800;
+    color: #6356c9;
+}
+
+.message p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.message small {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 5px;
+    margin-top: 7px;
+    font-size: 10px;
+    color: #929bb0;
+}
+
+.ticks {
+    color: #6366d9;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+/* EMPTY CHAT */
+
+.empty-chat {
+    margin: auto;
+    max-width: 350px;
+    padding: 27px;
+    text-align: center;
+    background: white;
+    border: 1px solid #e9e9f5;
+    border-radius: 19px;
+    box-shadow: 0 8px 25px rgba(60,65,120,.06);
+}
+
+.empty-chat .big-emoji {
+    width: 65px;
+    height: 65px;
+    margin: auto;
+    display: grid;
+    place-items: center;
+    border-radius: 19px;
+    background: linear-gradient(135deg,#eef0ff,#f4edff);
+    font-size: 29px;
+}
+
+.empty-chat h3 {
+    margin: 15px 0 7px;
+    color: #293653;
+    font-size: 17px;
+    font-weight: 750;
+}
+
+.empty-chat p {
+    color: #8993a8;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* INPUT AREA */
+
+.chat-input-area {
+    padding: 14px 18px 11px;
+    background: #fff;
+    border-top: 1px solid #eceef5;
+}
+
+.chat-form {
+    width: 100%;
+    max-width: none;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+.emoji-wrapper {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.emoji-btn {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #e5e6f2;
+    border-radius: 13px;
+    background: #f6f7ff;
+    font-size: 19px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.emoji-btn:hover {
+    background: #eeedff;
+    border-color: #bdb8f5;
+    transform: scale(1.04);
+}
+
+.input-wrapper {
+    flex: 1;
+    min-width: 0;
+}
+
+.chat-form textarea {
+    width: 100% !important;
+    height: 45px;
+    min-height: 45px !important;
+    max-height: 90px;
+    display: block;
+    resize: none;
+    overflow-y: auto;
+    margin: 0 !important;
+    padding: 11px 15px !important;
+    border: 1px solid #e2e5f0 !important;
+    border-radius: 13px !important;
+    background: #f8f9fd !important;
+    color: #293653 !important;
+    font-family: inherit;
+    font-size: 13px !important;
+    line-height: 21px;
+    outline: none;
+    box-shadow: none !important;
+    transition: .2s;
+}
+
+.chat-form textarea:focus {
+    background: white !important;
+    border-color: #7771e9 !important;
+    box-shadow: 0 0 0 3px rgba(112,104,226,.10) !important;
+}
+
+.chat-form textarea::placeholder {
+    color: #a2a9ba;
+}
+
+.send-btn {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border: none;
+    border-radius: 13px;
+    background: linear-gradient(135deg,#536DFE,#8957F5);
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+    box-shadow: 0 5px 13px rgba(83,109,254,.23);
+    transition: .2s;
+}
+
+.send-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(83,109,254,.32);
+}
+
+.send-btn:active {
+    transform: scale(.95);
+}
+
+.input-hint {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 8px 4px 0 52px;
+    color: #a0a7b7;
+    font-size: 10px;
+}
+
+#charCount {
+    font-variant-numeric: tabular-nums;
+}
+
+/* EMOJI PICKER */
+
+.emoji-picker {
+    display: none;
+    position: absolute;
+    bottom: 51px;
+    left: 0;
+    width: 250px;
+    max-height: 220px;
+    overflow-y: auto;
+    padding: 10px;
+    background: white;
+    border: 1px solid #e5e6f0;
+    border-radius: 15px;
+    box-shadow: 0 12px 35px rgba(30,35,80,.15);
+    z-index: 100;
+    grid-template-columns: repeat(7,1fr);
+    gap: 5px;
+}
+
+.emoji-picker.show {
+    display: grid;
+}
+
+.emoji-option {
+    border: none;
+    background: transparent;
+    font-size: 20px;
+    padding: 5px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.emoji-option:hover {
+    background: #f0efff;
+}
+
+/* CHAT FOOTER */
+
+.chat-footer {
+    padding: 10px 12px;
+    text-align: center;
+    background: #fafaff;
+    color: #929bb0;
+    border-top: 1px solid #eeedf6;
+    font-size: 10px;
+}
+
+.chat-footer i {
+    color: #7068d8;
+    margin-right: 4px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:650px) {
+
+    .chat-page {
+        margin: 12px auto;
+        padding: 0 5px 20px;
+    }
+
+    .chat-container {
+        border-radius: 15px;
+    }
+
+    .chat-header {
+        min-height: 68px;
+        padding: 11px;
+        gap: 9px;
+    }
+
+    .back-link {
+        width: 33px;
+        height: 35px;
+        font-size: 15px;
+    }
+
+    .avatar {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        font-size: 17px;
+        border-radius: 12px;
+    }
+
+    .header-info h2 {
+        font-size: 14px;
+    }
+
+    .header-info p {
+        font-size: 9px;
+    }
+
+    .private-badge {
+        display: none;
+    }
+
+    .item-info {
+        padding: 10px 5px;
+        gap: 7px;
+        font-size: 10px;
+    }
+
+    .chat-messages {
+        height: 58vh;
+        min-height: 330px;
+        max-height: 510px;
+        padding: 17px 11px;
+        gap: 13px;
+    }
+
+    .message {
+        max-width: 86%;
+        min-width: 90px;
+        padding: 10px 12px 8px;
+    }
+
+    .message p {
+        font-size: 12px;
+    }
+
+    .chat-input-area {
+        padding: 10px;
+    }
+
+    .chat-form {
+        gap: 6px;
+    }
+
+    .emoji-btn {
+        width: 37px;
+        height: 39px;
+    }
+
+    .chat-form textarea {
+        height: 41px;
+        min-height: 41px !important;
+        padding: 9px 10px !important;
+        font-size: 12px !important;
+    }
+
+    .send-btn {
+        width: 39px;
+        height: 39px;
+        font-size: 15px;
+    }
+
+    .input-hint {
+        margin-left: 43px;
+        font-size: 9px;
+    }
+
+    .emoji-picker {
+        width: 225px;
+    }
+}
+
+@media(max-width:380px) {
+
+    .chat-header {
+        gap: 6px;
+        padding: 9px;
+    }
+
+    .header-info h2 {
+        font-size: 13px;
+    }
+
+    .item-info {
+        font-size: 9px;
+    }
+
+    .input-hint {
+        font-size: 8px;
+    }
+
+    .chat-footer {
+        font-size: 9px;
+    }
+}
+</style>
+
+<div class="chat-page">
+<div class="chat-container">
+
+    <!-- HEADER -->
+
+    <div class="chat-header">
+
+        <a href="{% url 'conversation_list' %}"
+           class="back-link"
+           aria-label="Back to conversations">
+            <i class="fa-solid fa-arrow-left"></i>
+        </a>
+
+        <div class="avatar">
+            {{ other_user.username|first|upper }}
+        </div>
+
+        <div class="header-info">
+            <h2>{{ other_user.username }}</h2>
+            <p>
+                <i class="fa-solid fa-lock"></i>
+                FindBack Private Conversation
+            </p>
+        </div>
+
+        <div class="private-badge">
+            <i class="fa-solid fa-shield-halved"></i>
+            Private Chat
+        </div>
+
+    </div>
+
+    <!-- ITEM DETAILS -->
+
+    <div class="item-info">
+
+        <span>
+            <i class="fa-solid fa-box-open"></i>
+            Discussing:
+        </span>
+
+        <span class="item-detail">
+            {{ conversation.claim.found_item.item_name }}
+        </span>
+
+        <span style="color:#cbd5e1;">|</span>
+
+        <span class="approved-badge">
+            <i class="fa-solid fa-circle-check"></i>
+            Claim Approved
+        </span>
+
+    </div>
+
+    <!-- MESSAGES -->
+
+    <div class="chat-messages" id="chatMessages">
+
+        {% for message in messages %}
+
+            <div class="message {% if message.sender_id == request.user.id %}sent{% else %}received{% endif %}">
+
+                {% if message.sender_id != request.user.id %}
+                    <span class="message-sender">
+                        {{ message.sender.username }}
+                    </span>
+                {% endif %}
+
+                <p>{{ message.content|linebreaksbr }}</p>
+
+                <small>
+                    {{ message.created_at|date:"h:i A" }}
+
+                    {% if message.sender_id == request.user.id %}
+                        <span class="ticks">
+                            {% if message.is_read %}✓✓{% else %}✓{% endif %}
+                        </span>
+                    {% endif %}
+                </small>
+
+            </div>
+
+        {% empty %}
+
+            <div class="empty-chat">
+                <div class="big-emoji">💬</div>
+
+                <h3>Start a Conversation</h3>
+
+                <p>
+                    Connect with {{ other_user.username }}
+                    and discuss your lost or found item.
+                </p>
+
+                <p>🎒 💜 😊</p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- MESSAGE INPUT -->
+
+    <div class="chat-input-area">
+
+        <form method="POST" class="chat-form" id="chatForm">
+
+            {% csrf_token %}
+
+            <div class="emoji-wrapper">
+
+                <button type="button"
+                        class="emoji-btn"
+                        id="emojiToggle"
+                        title="Add emoji">
+                    😊
+                </button>
+
+                <div class="emoji-picker" id="emojiPicker">
+
+                    <button type="button" class="emoji-option">😀</button>
+                    <button type="button" class="emoji-option">😃</button>
+                    <button type="button" class="emoji-option">😄</button>
+                    <button type="button" class="emoji-option">😁</button>
+                    <button type="button" class="emoji-option">😂</button>
+                    <button type="button" class="emoji-option">😊</button>
+                    <button type="button" class="emoji-option">😍</button>
+
+                    <button type="button" class="emoji-option">🥰</button>
+                    <button type="button" class="emoji-option">😉</button>
+                    <button type="button" class="emoji-option">🙂</button>
+                    <button type="button" class="emoji-option">😎</button>
+                    <button type="button" class="emoji-option">🤔</button>
+                    <button type="button" class="emoji-option">😭</button>
+                    <button type="button" class="emoji-option">👍</button>
+
+                    <button type="button" class="emoji-option">👋</button>
+                    <button type="button" class="emoji-option">🙏</button>
+                    <button type="button" class="emoji-option">❤️</button>
+                    <button type="button" class="emoji-option">💚</button>
+                    <button type="button" class="emoji-option">💙</button>
+                    <button type="button" class="emoji-option">💯</button>
+                    <button type="button" class="emoji-option">🎉</button>
+
+                    <button type="button" class="emoji-option">🎒</button>
+                    <button type="button" class="emoji-option">📱</button>
+                    <button type="button" class="emoji-option">🔑</button>
+                    <button type="button" class="emoji-option">👜</button>
+                    <button type="button" class="emoji-option">😅</button>
+                    <button type="button" class="emoji-option">🙌</button>
+                    <button type="button" class="emoji-option">✨</button>
+
+                </div>
+
+            </div>
+
+            <div class="input-wrapper">
+
+                <textarea
+                    name="content"
+                    id="messageInput"
+                    placeholder="Type your message here..."
+                    required
+                    maxlength="2000"
+                    rows="1"
+                ></textarea>
+
+            </div>
+
+            <button type="submit"
+                    class="send-btn"
+                    id="sendButton"
+                    title="Send message">
+                <i class="fa-solid fa-paper-plane"></i>
+            </button>
+
+        </form>
+
+        <div class="input-hint">
+            <span>Enter to send · Shift + Enter for new line</span>
+            <span id="charCount">0 / 2000</span>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <div class="chat-footer">
+        <i class="fa-solid fa-lock"></i>
+        Private conversation between approved claim participants
+    </div>
+
+</div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    const chatMessages = document.getElementById("chatMessages");
+    const messageInput = document.getElementById("messageInput");
+    const emojiToggle = document.getElementById("emojiToggle");
+    const emojiPicker = document.getElementById("emojiPicker");
+    const chatForm = document.getElementById("chatForm");
+    const charCount = document.getElementById("charCount");
+
+    if (!chatMessages || !messageInput ||
+        !emojiToggle || !emojiPicker || !chatForm) {
+        return;
+    }
+
+    // SCROLL TO LATEST MESSAGE
+
+    function scrollToBottom() {
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    scrollToBottom();
+
+    // EMOJI PICKER
+
+    emojiToggle.addEventListener("click", function(event) {
+        event.preventDefault();
+        event.stopPropagation();
+        emojiPicker.classList.toggle("show");
+    });
+
+    // INSERT EMOJI
+
+    emojiPicker.addEventListener("click", function(event) {
+
+        const button = event.target.closest(".emoji-option");
+
+        if (!button) return;
+
+        const emoji = button.textContent.trim();
+
+        const start = messageInput.selectionStart;
+        const end = messageInput.selectionEnd;
+
+        messageInput.value =
+            messageInput.value.substring(0, start) +
+            emoji +
+            messageInput.value.substring(end);
+
+        messageInput.focus();
+
+        const position = start + emoji.length;
+
+        messageInput.setSelectionRange(position, position);
+
+        messageInput.dispatchEvent(
+            new Event("input", {bubbles: true})
+        );
+
+        emojiPicker.classList.remove("show");
+    });
+
+    // CLOSE EMOJI PICKER
+
+    document.addEventListener("click", function(event) {
+
+        if (!emojiPicker.contains(event.target) &&
+            !emojiToggle.contains(event.target)) {
+
+            emojiPicker.classList.remove("show");
+        }
+    });
+
+    // AUTO RESIZE + CHARACTER COUNT
+
+    function updateInput() {
+
+        messageInput.style.height = "45px";
+
+        const newHeight = Math.min(
+            messageInput.scrollHeight,
+            90
+        );
+
+        messageInput.style.height = newHeight + "px";
+
+        charCount.textContent =
+            messageInput.value.length + " / 2000";
+    }
+
+    messageInput.addEventListener("input", updateInput);
+
+    // ENTER TO SEND
+
+    messageInput.addEventListener("keydown", function(event) {
+
+        if (event.key === "Enter" && !event.shiftKey) {
+
+            event.preventDefault();
+
+            if (this.value.trim()) {
+                chatForm.requestSubmit();
+            }
+        }
+    });
+
+    // PREVENT EMPTY MESSAGE
+
+    chatForm.addEventListener("submit", function(event) {
+
+        if (!messageInput.value.trim()) {
+            event.preventDefault();
+            messageInput.focus();
+        }
+    });
+
+});
+</script>
+
+{% endblock %}

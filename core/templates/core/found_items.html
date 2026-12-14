@@ -1,0 +1,433 @@
+
+{% extends "core/base.html" %}
+
+{% block title %}Found Items - FindBack{% endblock %}
+
+{% block content %}
+
+<style>
+    /* MAIN PAGE */
+    .found-page {
+        width: 100%;
+        color: #334155;
+    }
+
+    /* PAGE HEADER */
+    .found-header {
+        background: #FFFFFF;
+        padding: 38px;
+        border: 1px solid #E9EEF5;
+        border-radius: 18px;
+        margin-bottom: 30px;
+        box-shadow: 0 5px 18px rgba(23, 43, 77, 0.05);
+    }
+
+    .found-header .tag {
+        display: inline-block;
+        background: #E9EEF5;
+        color: #172B4D;
+        padding: 8px 14px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        letter-spacing: 0.5px;
+    }
+
+    .found-header h1 {
+        font-size: 36px;
+        color: #172B4D;
+        margin-bottom: 10px;
+        font-weight: 750;
+    }
+
+    .found-header p {
+        color: #64748B;
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    /* ITEMS GRID */
+    .found-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+    }
+
+    /* ITEM CARD */
+    .found-card {
+        background: #FFFFFF;
+        border: 1px solid #E9EEF5;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 5px 18px rgba(23, 43, 77, 0.05);
+        transition: 0.25s ease;
+        min-width: 0;
+    }
+
+    .found-card:hover {
+        transform: translateY(-4px);
+        border-color: #B8C7DA;
+        box-shadow: 0 12px 25px rgba(23, 43, 77, 0.09);
+    }
+
+    /* ITEM IMAGE */
+    .found-image {
+        width: 100%;
+        height: 210px;
+        background: #F3F5F8;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    .found-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .image-placeholder {
+        color: #94A3B8;
+        font-size: 45px;
+    }
+
+    /* CARD CONTENT */
+    .found-content {
+        padding: 23px;
+    }
+
+    .found-content h2 {
+        font-size: 21px;
+        color: #172B4D;
+        margin-bottom: 15px;
+        font-weight: 700;
+        overflow-wrap: anywhere;
+    }
+
+    /* STATUS */
+    .found-status {
+        display: inline-block;
+        padding: 6px 12px;
+        background: #E9EEF5;
+        color: #172B4D;
+        font-size: 11px;
+        font-weight: 700;
+        border-radius: 5px;
+        margin-bottom: 17px;
+    }
+
+    /* ITEM INFORMATION */
+    .found-info {
+        display: grid;
+        gap: 12px;
+        margin-bottom: 22px;
+    }
+
+    .found-info p {
+        color: #64748B;
+        font-size: 13px;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+        margin: 0;
+    }
+
+    .found-info i {
+        color: #172B4D;
+        margin-right: 5px;
+    }
+
+    .found-info strong {
+        color: #334155;
+    }
+
+    /* ACTION BUTTONS */
+    .found-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 18px;
+    }
+
+    .found-actions .btn {
+        flex: 1;
+        min-width: 120px;
+        display: inline-flex;
+        align-items: center;
+        text-align: center;
+        justify-content: center;
+        padding: 12px 14px;
+        font-size: 12px;
+        font-weight: 600;
+        border-radius: 7px;
+        background: #172B4D;
+        color: #FFFFFF;
+        border: 1px solid #172B4D;
+        text-decoration: none;
+        transition: 0.2s ease;
+    }
+
+    .found-actions .btn:hover {
+        background: #10213D;
+        border-color: #10213D;
+    }
+
+    .found-actions p {
+        display: contents;
+    }
+
+    .found-actions .btn.secondary {
+        background: #FFFFFF;
+        color: #172B4D;
+        border: 1px solid #172B4D;
+    }
+
+    .found-actions .btn.secondary:hover {
+        background: #E9EEF5;
+    }
+
+    /* EMPTY STATE */
+    .found-empty {
+        background: #FFFFFF;
+        border: 1px solid #E9EEF5;
+        border-radius: 18px;
+        padding: 55px 25px;
+        text-align: center;
+        box-shadow: 0 5px 18px rgba(23, 43, 77, 0.05);
+    }
+
+    .empty-icon {
+        width: 75px;
+        height: 75px;
+        margin: 0 auto 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 16px;
+        background: #E9EEF5;
+        color: #172B4D;
+        font-size: 32px;
+    }
+
+    .found-empty h2 {
+        color: #172B4D;
+        font-size: 23px;
+        margin-bottom: 10px;
+        font-weight: 700;
+    }
+
+    .found-empty p {
+        color: #64748B;
+        font-size: 14px;
+        margin-bottom: 22px;
+    }
+
+    /* TABLET RESPONSIVE */
+    @media (max-width: 950px) {
+        .found-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    /* MOBILE RESPONSIVE */
+    @media (max-width: 650px) {
+        .found-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .found-header {
+            padding: 27px 22px;
+        }
+
+        .found-header h1 {
+            font-size: 29px;
+        }
+
+        .found-image {
+            height: 230px;
+        }
+
+        .found-actions {
+            flex-direction: column;
+        }
+
+        .found-actions .btn {
+            width: 100%;
+        }
+
+        .found-empty {
+            padding: 40px 18px;
+        }
+    }
+</style>
+
+
+<div class="found-page">
+
+    <!-- PAGE HEADER -->
+    <section class="found-header">
+
+        <span class="tag">
+            <i class="fa-solid fa-box-open"></i>
+            CAMPUS FOUND ITEMS
+        </span>
+
+        <h1>Found Items</h1>
+
+        <p>
+            Browse items found on campus and help return them
+            to their rightful owners.
+        </p>
+
+    </section>
+
+
+    <!-- FOUND ITEMS LIST -->
+    {% if items %}
+
+        <div class="found-grid">
+
+            {% for item in items %}
+
+                <div class="found-card">
+
+                    <!-- ITEM IMAGE -->
+                    <div class="found-image">
+
+                        {% if item.image %}
+
+                            <img
+                                src="{{ item.image.url }}"
+                                alt="Photo of {{ item.item_name }}"
+                            >
+
+                        {% else %}
+
+                            <div class="image-placeholder">
+                                <i class="fa-regular fa-image"></i>
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- ITEM DETAILS -->
+                    <div class="found-content">
+
+                        <span class="found-status">
+                            {{ item.get_status_display }}
+                        </span>
+
+                        <h2>{{ item.item_name }}</h2>
+
+
+                        <div class="found-info">
+
+                            <p>
+                                <i class="fa-solid fa-layer-group"></i>
+                                <strong>Category:</strong>
+                                {{ item.category }}
+                            </p>
+
+                            <p>
+                                <i class="fa-solid fa-palette"></i>
+                                <strong>Colour:</strong>
+                                {{ item.colour }}
+                            </p>
+
+                            <p>
+                                <i class="fa-solid fa-align-left"></i>
+                                <strong>Description:</strong>
+                                {{ item.description|truncatewords:15 }}
+                            </p>
+
+                            <p>
+                                <i class="fa-solid fa-location-dot"></i>
+                                <strong>Location:</strong>
+                                {{ item.location }}
+                            </p>
+
+                            <p>
+                                <i class="fa-regular fa-calendar"></i>
+                                <strong>Date Found:</strong>
+                                {{ item.date_found }}
+                            </p>
+
+                        </div>
+
+
+                        <!-- ACTION BUTTONS -->
+                        <div class="found-actions">
+
+                            <a
+                                class="btn dark"
+                                href="{% url 'found_item_detail' item.id %}"
+                            >
+                                <i class="fa-solid fa-eye"></i>
+                                &nbsp; View Details
+                            </a>
+
+
+                            {% if user.is_authenticated %}
+
+                                {% if item.finder_id != user.id %}
+
+                                    <a
+                                        class="btn secondary"
+                                        href="{% url 'submit_claim' item.id %}"
+                                    >
+                                        <i class="fa-solid fa-hand"></i>
+                                        &nbsp; Claim Item
+                                    </a>
+
+                                {% endif %}
+
+                            {% else %}
+
+                                <a
+                                    class="btn"
+                                    href="{% url 'login' %}"
+                                >
+                                    <i class="fa-solid fa-right-to-bracket"></i>
+                                    &nbsp; Login to Claim
+                                </a>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+
+    {% else %}
+
+        <!-- EMPTY STATE -->
+        <section class="found-empty">
+
+            <div class="empty-icon">
+                <i class="fa-solid fa-box-open"></i>
+            </div>
+
+            <h2>No Found Items Yet</h2>
+
+            <p>
+                No found items have been reported yet.
+                Check again later for new updates.
+            </p>
+
+        </section>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,368 @@
+
+{% extends "core/base.html" %}
+
+{% block title %}Lost Items - FindBack{% endblock %}
+
+{% block content %}
+
+<style>
+    .lost-page {
+        width: 100%;
+        color: #334155;
+    }
+
+    /* PAGE HEADER */
+    .lost-header {
+        background: #FFFFFF;
+        padding: 38px;
+        border: 1px solid #E9EEF5;
+        border-radius: 18px;
+        margin-bottom: 30px;
+        box-shadow: 0 5px 18px rgba(23, 43, 77, 0.05);
+    }
+
+    .lost-header .tag {
+        display: inline-block;
+        background: #E9EEF5;
+        color: #172B4D;
+        padding: 8px 14px;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        border: 1px solid #E9EEF5;
+        letter-spacing: 0.5px;
+    }
+
+    .lost-header h1 {
+        font-size: 36px;
+        color: #172B4D;
+        margin-bottom: 10px;
+        font-weight: 750;
+    }
+
+    .lost-header p {
+        color: #64748B;
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    /* ITEMS GRID */
+    .lost-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+    }
+
+    /* ITEM CARD */
+    .lost-card {
+        background: #FFFFFF;
+        border: 1px solid #E9EEF5;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 5px 18px rgba(23, 43, 77, 0.05);
+        transition: 0.25s ease;
+        min-width: 0;
+    }
+
+    .lost-card:hover {
+        transform: translateY(-4px);
+        border-color: #B8C7DA;
+        box-shadow: 0 12px 25px rgba(23, 43, 77, 0.09);
+    }
+
+    /* ITEM IMAGE */
+    .lost-image {
+        width: 100%;
+        height: 210px;
+        background: #F3F5F8;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    .lost-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .image-placeholder {
+        color: #94A3B8;
+        font-size: 45px;
+    }
+
+    /* ITEM CONTENT */
+    .lost-content {
+        padding: 23px;
+    }
+
+    .lost-content h2 {
+        font-size: 21px;
+        color: #172B4D;
+        margin-bottom: 15px;
+        font-weight: 700;
+        overflow-wrap: anywhere;
+    }
+
+    /* STATUS */
+    .lost-status {
+        display: inline-block;
+        padding: 6px 12px;
+        background: #E9EEF5;
+        color: #172B4D;
+        font-size: 11px;
+        font-weight: 700;
+        border-radius: 5px;
+        margin-bottom: 17px;
+    }
+
+    .lost-info {
+        display: grid;
+        gap: 12px;
+        margin-bottom: 22px;
+    }
+
+    .lost-info p {
+        color: #64748B;
+        font-size: 13px;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+    }
+
+    .lost-info i {
+        color: #172B4D;
+        margin-right: 5px;
+    }
+
+    .lost-info strong {
+        color: #334155;
+    }
+
+    /* VIEW DETAILS BUTTON */
+    .lost-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 18px;
+    }
+
+    .lost-actions .btn {
+        width: 100%;
+        justify-content: center;
+        padding: 12px 14px;
+        font-size: 13px;
+        border-radius: 7px;
+        background: #172B4D;
+        color: #FFFFFF;
+        border: 1px solid #172B4D;
+        text-decoration: none;
+        transition: 0.2s ease;
+    }
+
+    .lost-actions .btn:hover {
+        background: #10213D;
+        border-color: #10213D;
+    }
+
+    /* EMPTY STATE */
+    .lost-empty {
+        background: #FFFFFF;
+        border: 1px solid #E9EEF5;
+        border-radius: 18px;
+        padding: 55px 25px;
+        text-align: center;
+        box-shadow: 0 5px 18px rgba(23, 43, 77, 0.05);
+    }
+
+    .empty-icon {
+        width: 75px;
+        height: 75px;
+        margin: 0 auto 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 16px;
+        background: #E9EEF5;
+        color: #172B4D;
+        font-size: 32px;
+    }
+
+    .lost-empty h2 {
+        color: #172B4D;
+        font-size: 23px;
+        margin-bottom: 10px;
+        font-weight: 700;
+    }
+
+    .lost-empty p {
+        color: #64748B;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 950px) {
+        .lost-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 650px) {
+        .lost-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .lost-header {
+            padding: 27px 22px;
+        }
+
+        .lost-header h1 {
+            font-size: 29px;
+        }
+
+        .lost-image {
+            height: 230px;
+        }
+
+        .lost-empty {
+            padding: 40px 18px;
+        }
+    }
+</style>
+
+<div class="lost-page">
+
+    <!-- PAGE HEADER -->
+    <section class="lost-header">
+
+        <span class="tag">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            CAMPUS LOST ITEMS
+        </span>
+
+        <h1>Lost Items</h1>
+
+        <p>
+            Browse items reported lost on campus.
+            Help students find their missing belongings.
+        </p>
+
+    </section>
+
+    <!-- LOST ITEMS -->
+    {% if items %}
+
+        <div class="lost-grid">
+
+            {% for item in items %}
+
+                <div class="lost-card">
+
+                    <!-- ITEM IMAGE -->
+                    <div class="lost-image">
+
+                        {% if item.image %}
+
+                            <img
+                                src="{{ item.image.url }}"
+                                alt="Photo of {{ item.item_name }}"
+                            >
+
+                        {% else %}
+
+                            <div class="image-placeholder">
+                                <i class="fa-regular fa-image"></i>
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                    <!-- ITEM DETAILS -->
+                    <div class="lost-content">
+
+                        <span class="lost-status">
+                            {{ item.get_status_display }}
+                        </span>
+
+                        <h2>{{ item.item_name }}</h2>
+
+                        <div class="lost-info">
+
+                            <p>
+                                <i class="fa-solid fa-layer-group"></i>
+                                <strong>Category:</strong>
+                                {{ item.category }}
+                            </p>
+
+                            <p>
+                                <i class="fa-solid fa-palette"></i>
+                                <strong>Colour:</strong>
+                                {{ item.colour }}
+                            </p>
+
+                            <p>
+                                <i class="fa-solid fa-align-left"></i>
+                                <strong>Description:</strong>
+                                {{ item.description|truncatewords:15 }}
+                            </p>
+
+                            <p>
+                                <i class="fa-solid fa-location-dot"></i>
+                                <strong>Location:</strong>
+                                {{ item.location }}
+                            </p>
+
+                            <p>
+                                <i class="fa-regular fa-calendar"></i>
+                                <strong>Date Lost:</strong>
+                                {{ item.date_lost }}
+                            </p>
+
+                        </div>
+
+                        <!-- VIEW DETAILS -->
+                        <div class="lost-actions">
+
+                            <a
+                                class="btn dark"
+                                href="{% url 'lost_item_detail' item.id %}"
+                            >
+                                <i class="fa-solid fa-eye"></i>
+                                View Details
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <!-- EMPTY STATE -->
+        <section class="lost-empty">
+
+            <div class="empty-icon">
+                <i class="fa-solid fa-box-open"></i>
+            </div>
+
+            <h2>No Lost Items Yet</h2>
+
+            <p>
+                No lost items have been reported yet.
+                Check again later for new updates.
+            </p>
+
+        </section>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,222 @@
+
+{% extends "core/base.html" %}
+
+{% block title %}Claim Item - FindBack{% endblock %}
+
+{% block content %}
+
+<style>
+.claim-wrapper {
+    max-width: 750px;
+    margin: 40px auto;
+    padding: 35px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    box-shadow: 0 5px 25px rgba(15, 23, 42, 0.07);
+    box-sizing: border-box;
+}
+
+.claim-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.claim-header h1 {
+    color: #0f172a;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.claim-header p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.claim-item-info {
+    padding: 20px;
+    margin-bottom: 25px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+}
+
+.claim-item-info h3 {
+    margin: 0 0 10px;
+    color: #1e40af;
+    font-size: 17px;
+}
+
+.claim-item-info p {
+    margin: 6px 0;
+    color: #334155;
+    font-size: 14px;
+}
+
+.claim-form p {
+    margin-bottom: 20px;
+}
+
+.claim-form label {
+    display: block;
+    margin-bottom: 8px;
+    color: #334155;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.claim-form input,
+.claim-form textarea,
+.claim-form select {
+    width: 100%;
+    padding: 13px;
+    margin-top: 5px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    box-sizing: border-box;
+    font-size: 14px;
+    background: #fff;
+}
+
+.claim-form input:focus,
+.claim-form textarea:focus,
+.claim-form select:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.claim-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.claim-form .helptext {
+    display: block;
+    margin-top: 6px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.claim-form .errorlist {
+    color: #dc2626;
+    font-size: 13px;
+}
+
+.claim-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid #e2e8f0;
+    flex-wrap: wrap;
+}
+
+.claim-btn,
+.cancel-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 24px;
+    border: none;
+    border-radius: 9px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.claim-btn {
+    background: #2563eb;
+}
+
+.claim-btn:hover {
+    background: #1d4ed8;
+}
+
+.cancel-btn {
+    background: #64748b;
+}
+
+.cancel-btn:hover {
+    background: #475569;
+}
+
+@media(max-width: 600px) {
+    .claim-wrapper {
+        margin: 20px 12px;
+        padding: 22px 18px;
+    }
+
+    .claim-header h1 {
+        font-size: 23px;
+    }
+
+    .claim-actions {
+        flex-direction: column;
+    }
+
+    .claim-btn,
+    .cancel-btn {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+</style>
+
+<section class="claim-wrapper">
+
+    <div class="claim-header">
+        <h1>Claim Found Item</h1>
+        <p>Provide information to verify that this item belongs to you.</p>
+    </div>
+
+    <div class="claim-item-info">
+
+        <h3>{{ found_item.item_name }}</h3>
+
+        <p>
+            <strong>Category:</strong>
+            {{ found_item.category }}
+        </p>
+
+        <p>
+            <strong>Colour:</strong>
+            {{ found_item.colour|default:"Not specified" }}
+        </p>
+
+        <p>
+            <strong>Location:</strong>
+            {{ found_item.location }}
+        </p>
+
+    </div>
+
+    <form method="POST" class="claim-form">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <div class="claim-actions">
+
+            <button type="submit" class="claim-btn">
+                Submit Claim
+            </button>
+
+            <a
+                href="{% url 'found_item_detail' found_item.id %}"
+                class="cancel-btn"
+            >
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

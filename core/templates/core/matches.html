@@ -1,0 +1,508 @@
+{% extends "core/base.html" %}
+
+{% block title %}Possible Matches - FindBack{% endblock %}
+
+{% block content %}
+
+<style>
+.matches-page {
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 0 20px;
+    color: #334155;
+}
+
+.matches-header {
+    padding: 35px;
+    margin-bottom: 30px;
+    background: linear-gradient(135deg, #ffffff, #eff6ff);
+    border: 1px solid #dbeafe;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(15,23,42,.05);
+}
+
+.matches-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    background: #dbeafe;
+    color: #1d4ed8;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.matches-header h1 {
+    color: #0f172a;
+    font-size: 30px;
+    font-weight: 750;
+    margin: 0 0 12px;
+}
+
+.matches-header p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.matches-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.match-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 17px;
+    padding: 23px;
+    box-shadow: 0 5px 18px rgba(15,23,42,.05);
+    transition: .2s ease;
+    min-width: 0;
+}
+
+.match-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(15,23,42,.08);
+}
+
+.match-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.match-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 12px;
+    background: #dcfce7;
+    color: #15803d;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.match-score {
+    padding: 8px 13px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.match-items {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.match-item {
+    padding: 16px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 13px;
+    min-width: 0;
+}
+
+.match-item h3 {
+    color: #2563eb;
+    font-size: 13px;
+    margin: 0 0 13px;
+    font-weight: 700;
+}
+
+.match-item h4 {
+    color: #0f172a;
+    font-size: 17px;
+    margin: 0 0 14px;
+    overflow-wrap: anywhere;
+}
+
+.match-item p {
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.7;
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+.match-item strong {
+    color: #334155;
+}
+
+.match-item img {
+    display: block;
+    width: 100%;
+    height: 145px;
+    margin-top: 14px;
+    object-fit: cover;
+    border-radius: 9px;
+    background: #e2e8f0;
+}
+
+.view-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 12px;
+    color: #2563eb;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.view-link:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+}
+
+.claim-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    margin-top: 15px;
+    padding: 12px 16px;
+    background: #2563eb;
+    color: #ffffff;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: .2s ease;
+    box-sizing: border-box;
+}
+
+.claim-button:hover {
+    background: #1d4ed8;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.claim-status {
+    display: block;
+    padding: 11px;
+    margin-top: 15px;
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    border-radius: 9px;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.match-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px;
+    margin-top: 20px;
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    border-radius: 10px;
+    color: #475569;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.matches-empty {
+    padding: 60px 25px;
+    text-align: center;
+    background: #ffffff;
+    border: 1px dashed #cbd5e1;
+    border-radius: 18px;
+}
+
+.matches-empty h2 {
+    color: #0f172a;
+    font-size: 23px;
+}
+
+.matches-empty p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+@media(max-width: 900px) {
+    .matches-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 550px) {
+    .matches-page {
+        margin: 20px auto;
+        padding: 0 12px;
+    }
+
+    .matches-header {
+        padding: 25px 20px;
+    }
+
+    .matches-header h1 {
+        font-size: 24px;
+    }
+
+    .match-card {
+        padding: 17px;
+    }
+
+    .match-items {
+        grid-template-columns: 1fr;
+    }
+
+    .match-item img {
+        height: 180px;
+    }
+
+    .matches-empty {
+        padding: 40px 18px;
+    }
+}
+</style>
+
+<div class="matches-page">
+
+    <!-- HEADER -->
+
+    <section class="matches-header">
+
+        <span class="matches-tag">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            AI MATCH DETECTION
+        </span>
+
+        <h1>Possible Lost & Found Matches</h1>
+
+        <p>
+            FindBack compares item names, categories,
+            colours, descriptions and locations to
+            identify potentially matching lost and found items.
+        </p>
+
+    </section>
+
+    <!-- MATCH RESULTS -->
+
+    {% if matches %}
+
+        <div class="matches-grid">
+
+            {% for match in matches %}
+
+                <section class="match-card">
+
+                    <!-- MATCH HEADER -->
+
+                    <div class="match-top">
+
+                        <span class="match-label">
+                            <i class="fa-solid fa-circle-check"></i>
+                            POSSIBLE MATCH
+                        </span>
+
+                        <span class="match-score">
+                            {{ match.score }}% Similarity
+                        </span>
+
+                    </div>
+
+                    <!-- ITEM COMPARISON -->
+
+                    <div class="match-items">
+
+                        <!-- LOST ITEM -->
+
+                        <div class="match-item">
+
+                            <h3>
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                Lost Item
+                            </h3>
+
+                            <h4>{{ match.lost_item.item_name }}</h4>
+
+                            <p>
+                                <strong>Category:</strong>
+                                {{ match.lost_item.category }}
+                            </p>
+
+                            <p>
+                                <strong>Colour:</strong>
+                                {{ match.lost_item.colour|default:"Not specified" }}
+                            </p>
+
+                            <p>
+                                <strong>Location:</strong>
+                                {{ match.lost_item.location }}
+                            </p>
+
+                            <p>
+                                <strong>Date:</strong>
+                                {{ match.lost_item.date_lost }}
+                            </p>
+
+                            {% if match.lost_item.image %}
+                                <img
+                                    src="{{ match.lost_item.image.url }}"
+                                    alt="{{ match.lost_item.item_name }}"
+                                >
+                            {% endif %}
+
+                            <a
+                                href="{% url 'lost_item_detail' match.lost_item.id %}"
+                                class="view-link"
+                            >
+                                View Lost Item
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+
+                        </div>
+
+                        <!-- FOUND ITEM -->
+
+                        <div class="match-item">
+
+                            <h3>
+                                <i class="fa-solid fa-box-open"></i>
+                                Found Item
+                            </h3>
+
+                            <h4>{{ match.found_item.item_name }}</h4>
+
+                            <p>
+                                <strong>Category:</strong>
+                                {{ match.found_item.category }}
+                            </p>
+
+                            <p>
+                                <strong>Colour:</strong>
+                                {{ match.found_item.colour|default:"Not specified" }}
+                            </p>
+
+                            <p>
+                                <strong>Location:</strong>
+                                {{ match.found_item.location }}
+                            </p>
+
+                            <p>
+                                <strong>Date:</strong>
+                                {{ match.found_item.date_found }}
+                            </p>
+
+                            {% if match.found_item.image %}
+                                <img
+                                    src="{{ match.found_item.image.url }}"
+                                    alt="{{ match.found_item.item_name }}"
+                                >
+                            {% endif %}
+
+                            <a
+                                href="{% url 'found_item_detail' match.found_item.id %}"
+                                class="view-link"
+                            >
+                                View Found Item
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <!-- CLAIM BUTTON -->
+
+                    {% if user.is_authenticated %}
+
+                        {% if match.found_item.finder_id != request.user.id %}
+
+                            {% if match.found_item.status == "available" %}
+
+                                <a
+                                    href="{% url 'submit_claim' match.found_item.id %}"
+                                    class="claim-button"
+                                >
+                                    <i class="fa-solid fa-hand-holding"></i>
+                                    Claim This Item
+                                </a>
+
+                            {% else %}
+
+                                <div class="claim-status">
+                                    This item is not currently available for claiming.
+                                </div>
+
+                            {% endif %}
+
+                        {% else %}
+
+                            <div class="claim-status">
+                                You are the finder of this item.
+                            </div>
+
+                        {% endif %}
+
+                    {% else %}
+
+                        <a
+                            href="{% url 'login' %}"
+                            class="claim-button"
+                        >
+                            <i class="fa-solid fa-right-to-bracket"></i>
+                            Login to Claim This Item
+                        </a>
+
+                    {% endif %}
+
+                    <!-- MATCH NOTE -->
+
+                    <div class="match-note">
+
+                        <i class="fa-solid fa-circle-info"></i>
+
+                        <span>
+                            AI has identified {{ match.score }}% similarity.
+                            Please verify the item before submitting a claim.
+                        </span>
+
+                    </div>
+
+                </section>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="matches-empty">
+
+            <h2>
+                <i class="fa-solid fa-magnifying-glass"></i>
+                No Matches Found
+            </h2>
+
+            <p>
+                Currently, FindBack has not found any possible
+                matches for your lost or found items.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

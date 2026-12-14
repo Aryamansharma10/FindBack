@@ -1,0 +1,265 @@
+
+{% extends "core/base.html" %}
+
+{% block title %}Edit Found Item - FindBack{% endblock %}
+
+{% block content %}
+
+<style>
+
+/* MAIN WRAPPER */
+.edit-wrapper {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 35px;
+    background: #FFFFFF;
+    border: 1px solid #E9EEF5;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(23, 43, 77, 0.05);
+    box-sizing: border-box;
+    color: #334155;
+}
+
+/* HEADER */
+.edit-header {
+    margin-bottom: 30px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #E9EEF5;
+}
+
+.edit-header .tag {
+    display: inline-block;
+    background: #E9EEF5;
+    color: #172B4D;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    letter-spacing: 0.5px;
+}
+
+.edit-header h1 {
+    color: #172B4D;
+    font-size: 29px;
+    font-weight: 750;
+    margin: 0 0 10px;
+}
+
+.edit-header p {
+    color: #64748B;
+    font-size: 14px;
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* FORM */
+.edit-wrapper form p {
+    margin-bottom: 21px;
+    text-align: left;
+}
+
+/* LABELS */
+.edit-wrapper label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 650;
+    color: #334155;
+    font-size: 14px;
+}
+
+/* INPUTS */
+.edit-wrapper input,
+.edit-wrapper textarea,
+.edit-wrapper select {
+    width: 100%;
+    padding: 13px 14px;
+    margin-top: 5px;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    box-sizing: border-box;
+    font-size: 14px;
+    font-family: inherit;
+    background: #FFFFFF;
+    color: #334155;
+    transition: 0.2s ease;
+}
+
+.edit-wrapper input:focus,
+.edit-wrapper textarea:focus,
+.edit-wrapper select:focus {
+    outline: none;
+    border-color: #172B4D;
+    box-shadow: 0 0 0 3px rgba(23, 43, 77, 0.10);
+}
+
+.edit-wrapper textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* CHECKBOX */
+.edit-wrapper input[type="checkbox"] {
+    width: auto;
+    margin-right: 8px;
+    accent-color: #172B4D;
+}
+
+/* FILE INPUT */
+.edit-wrapper input[type="file"] {
+    padding: 10px;
+    background: #F8FAFC;
+    cursor: pointer;
+}
+
+/* HELP TEXT */
+.edit-wrapper .helptext {
+    display: block;
+    margin-top: 7px;
+    color: #64748B;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* ERROR MESSAGES */
+.edit-wrapper ul.errorlist {
+    color: #B42318;
+    font-size: 13px;
+    padding-left: 20px;
+    margin-bottom: 8px;
+}
+
+/* BUTTONS */
+.edit-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+    padding-top: 22px;
+    border-top: 1px solid #E9EEF5;
+    flex-wrap: wrap;
+}
+
+.save-btn,
+.cancel-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 25px;
+    min-height: 46px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 650;
+    text-decoration: none;
+    transition: 0.2s ease;
+    box-sizing: border-box;
+}
+
+/* SAVE BUTTON */
+.save-btn {
+    background: #172B4D;
+    color: #FFFFFF;
+    border: 1px solid #172B4D;
+    cursor: pointer;
+}
+
+.save-btn:hover {
+    background: #10213D;
+    border-color: #10213D;
+}
+
+/* CANCEL BUTTON */
+.cancel-btn {
+    background: #FFFFFF;
+    color: #172B4D;
+    border: 1px solid #172B4D;
+}
+
+.cancel-btn:hover {
+    background: #E9EEF5;
+    color: #172B4D;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+
+    .edit-wrapper {
+        margin: 20px 12px;
+        padding: 23px 18px;
+        border-radius: 14px;
+    }
+
+    .edit-header h1 {
+        font-size: 24px;
+    }
+
+    .edit-wrapper input,
+    .edit-wrapper textarea,
+    .edit-wrapper select {
+        font-size: 14px;
+    }
+
+    .edit-actions {
+        flex-direction: column;
+    }
+
+    .save-btn,
+    .cancel-btn {
+        width: 100%;
+    }
+
+}
+
+</style>
+
+
+<section class="edit-wrapper">
+
+    <!-- HEADER -->
+    <div class="edit-header">
+
+        <span class="tag">
+            <i class="fa-solid fa-pen-to-square"></i>
+            EDIT FOUND ITEM
+        </span>
+
+        <h1>Edit Found Item</h1>
+
+        <p>
+            Update your found item information and keep
+            the details accurate.
+        </p>
+
+    </div>
+
+
+    <!-- EDIT FORM -->
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+
+        <!-- ACTION BUTTONS -->
+        <div class="edit-actions">
+
+            <button type="submit" class="save-btn">
+                <i class="fa-solid fa-floppy-disk"></i>
+                &nbsp; Save Changes
+            </button>
+
+            <a
+                href="{% url 'found_item_detail' item.id %}"
+                class="cancel-btn"
+            >
+                <i class="fa-solid fa-arrow-left"></i>
+                &nbsp; Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}
